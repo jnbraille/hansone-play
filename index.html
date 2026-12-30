@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한소네 PLAY | 전남점자도서관 시각장애인학습지원센터</title>
-<meta name="claude:search" content="한소네 6 점자정보단말기 사용법을 배우는 학습 사이트. 첫 화면에서 12단계를 고르고, 항목을 고르면 같은 자리에서 설명이 바뀝니다. 기기 설명, 직접 눌러 보는 가상 한소네, 단축키 찾기, 메뉴 따라가기, 퀴즈, 학습 기록이 있습니다. 위쪽은 연한 하늘색 바탕의 큰 기기 그림, 아래쪽은 흰 바탕의 단계 목록입니다.">
+<meta name="claude:search" content="한소네 6 점자정보단말기 사용법을 배우는 학습 사이트. 첫 화면에서 12단계를 고르고, 항목을 고르면 같은 자리에서 설명이 바뀝니다. 기기 설명, 직접 눌러 보는 가상 한소네, 단축키 찾기, 메뉴 따라가기, 퀴즈, 학습 기록이 있습니다. 위쪽은 연한 청회색 바탕의 큰 기기 그림, 아래쪽은 흰 바탕의 단계 목록입니다.">
 <meta name="description" content="한소네 6의 기기 설명부터 메뉴별 사용법까지 12단계로 배우고 단축키를 직접 눌러 보는 학습 사이트입니다.">
 <meta name="color-scheme" content="only light">
 <script data-theme-early>try{document.documentElement.dataset.theme=localStorage.getItem("hansone-contrast")==="true"?"contrast":"standard"}catch(e){}</script>
@@ -168,6 +168,12 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 @media(max-width:900px){.tt .tabs{flex:none;gap:8px}.tt .tabs button{min-height:50px;font-size:17px;padding:4px 10px}.pgr{font-size:17px;gap:10px}}
 @media(min-width:901px) and (max-width:1180px){#ctabs button{flex-basis:22%}}
 @media(max-width:900px){.tt .tabs:has(>:nth-child(6):last-child) button{flex-basis:30%}.pick button{flex:1 1 auto;justify-content:center;text-align:center}}
+/* 첫 화면 바탕: 밝은 왼쪽에서 차분한 청록빛 오른쪽으로, 기기 뒤는 은은하게 밝게 */
+:root:not([data-theme=contrast]) .hero2{background:radial-gradient(ellipse 46% 78% at 69% 46%,rgb(255 255 255/.72),rgb(255 255 255/0) 100%),linear-gradient(105deg,#e0eaed 0%,#cfdfe4 45%,#aecad2 100%)}
+:root:not([data-theme=contrast]) .hero2 .dev{box-shadow:inset 0 .15cqw 0 #777b85,inset 0 0 0 .14cqw #5b5f69,0 .7cqw 0 #8fa3b0,0 4cqw 6cqw -2cqw rgb(16 48 66/.42)}
+.hero2 .w{padding:68px 0 62px}
+@media(max-width:900px){.hero2 .w{padding:30px 0 34px}:root:not([data-theme=contrast]) .hero2{background:radial-gradient(ellipse 90% 40% at 50% 72%,rgb(255 255 255/.6),rgb(255 255 255/0)),linear-gradient(170deg,#e0eaed,#b9d1d8)}}
+@media(max-width:900px){.pick>*,.face .pick>*{flex:1 1 auto}.pick button,.face .pick button{width:100%;justify-content:center;text-align:center}}
 /* 머리글: 윗줄은 로고와 사이트 이름, 아랫줄은 메뉴 */
 @media(min-width:901px){.hd{gap:0 26px;padding-top:16px}.lg{grid-row:1;margin-bottom:14px}.hd h1{align-self:center;margin-bottom:14px;line-height:1.1}.logo{font-size:54px;font-weight:800}.cnt,.fund,.ctl{margin-bottom:14px}.nav{grid-column:1/-1;grid-row:2;margin:0;border-top:1px solid var(--l);font-size:22px}.nav a{padding:15px 10px 13px}}
 @media(min-width:901px) and (max-width:1180px){.hd{gap:0 20px}.logo{font-size:44px}.nav{font-size:20px}.lg{grid-row:1/3}.hd h1,.cnt,.ctl{grid-row:1;margin-bottom:0;align-self:end}.ctl{grid-column:5}.fund{grid-column:2/-1;grid-row:2;text-align:left;font-size:17px;margin:4px 0 14px}.nav{grid-row:3}}
