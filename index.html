@@ -264,7 +264,7 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 @media(min-width:901px){.two.ex,.two.ex.many{grid-template-columns:minmax(0,1fr);gap:22px}.two.ex .pick,.two.ex.many:not(.face .two) .pick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.two.ex .pick button,.two.ex.many:not(.face .two) .pick button{min-height:56px;padding:4px 14px;font-size:19px;gap:12px;border-radius:15px;line-height:1.25}.two.ex .pick span.n{width:32px;height:40px}.two.ex .dt{min-height:165px}.two.ex .det{padding:22px 36px 24px}.two.ex{gap:16px!important}#v-lesson .body:has(.two.ex){padding-top:26px}.two.ex .act{margin-top:8px}}
 @media(min-width:901px) and (max-width:1180px){.two.ex .pick,.two.ex.many:not(.face .two) .pick{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 첫 화면 배너 세로 줄이기 */
-@media(min-width:901px){.hero2 .w{padding:38px 0 34px}#hero{width:92%;margin:0 auto}.hd2>p{margin-top:20px}.ht{padding-bottom:36px}.brl{margin-top:30px}.ht p{margin-top:16px}}
+@media(min-width:901px){.hero2 .w{padding:42px 0 46px}#hero{width:92%;margin:0 auto}.hd2>p{margin-top:20px}.ht{padding-bottom:36px}.brl{margin-top:30px}.ht p{margin-top:16px}}
 /* 기기 그림 입체감: 은색 앞면 두께, 볼록한 키, 오목한 점자 칸 */
 .dev{background:radial-gradient(ellipse 75% 42% at 32% 4%,rgb(255 255 255/.17),transparent 70%),linear-gradient(#2f3239,#1a1c21 30%,#121317 66.4%,#050506 66.4% 67%,#3a3d45 67% 67.5%,#25272d 67.5%,#17181c)}
 :root:not([data-theme=contrast]) .dev,:root:not([data-theme=contrast]) .hero2 .dev{margin-bottom:2cqw;box-shadow:inset 0 .3cqw .25cqw -.1cqw #9da2ad,inset .25cqw 0 .3cqw -.15cqw #6a6e78,inset -.25cqw 0 .3cqw -.15cqw #6a6e78,inset 0 -.35cqw .4cqw -.1cqw #000,0 .35cqw 0 #3d4149,0 .6cqw 0 #dfe4e8,0 .95cqw 0 #c3cad0,0 1.3cqw 0 #a7b0b8,0 1.65cqw 0 #87919b,0 2cqw 0 #636d77,0 2.6cqw 1cqw rgb(16 40 56/.35),0 5.5cqw 5cqw -1.6cqw rgb(16 40 56/.5)}
@@ -300,7 +300,7 @@ button.key:active,.key[aria-pressed=true]{translate:0 .42cqw;box-shadow:inset 0 
 <main id="main" tabindex="-1">
 <section id="v-home" class="view">
 <div class="hero2"><div class="w"><div class="ht"><h2 tabindex="-1">배움으로 시작되는<br>더 넓은 세상</h2><p>한소네 6의 키 위치부터 메뉴별 사용법까지, 직접 눌러 보며 12단계로 배웁니다.</p><div class="brl" aria-hidden="true"><span><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span><span><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i></span><span><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i></span></div></div>
-<div class="hd2"><div id="hero"></div><p><span class="ms">마우스로</span><span class="tc">손가락으로</span> ▼ ▲ 키를 눌러 단계를 고르고, 엔터를 누르세요.</p></div></div></div>
+<div class="hd2"><div id="hero"></div></div></div></div>
 <div class="w lst"><h2 id="learn" tabindex="-1">단계별 학습하기</h2><ol id="grid"></ol></div>
 </section>
 
@@ -983,20 +983,9 @@ function face() {
 /* ---------- 홈, 기록 ---------- */
 function home() {
   $('grid').innerHTML = LESSONS.map((l, i) => '<li><a aria-label="' + (i + 1) + '단계 ' + l.t + ', ' + l.s + (doneAll(i) ? ', 학습 완료' : '') + '" href="#lesson-' + pad2(i + 1) + '"' + (doneAll(i) ? ' class="done"' : '') + '><span class="ov">' + (i + 1) + '</span><span><strong>' + l.t + '</strong><span class="su">' + l.s + '</span>' + (doneAll(i) ? '<em> 학습 완료</em>' : '') + '</span></a></li>').join('');
-  const n = LESSONS.findIndex((_, i) => !doneAll(i)), k = n < 0 ? 0 : n;
-  hi = k; heroShow(true);
 }
-let hi = 0;
-const heroPad = mountPad($('hero'), '', s => {
-  const k = norm(s), n = LESSONS.length;
-  if (k === 'EN') { location.hash = 'lesson-' + pad2(hi + 1); return; }
-  if (k === 'DN' || k === 'SP 4' || k === 'AL') hi = (hi + 1) % n; else if (k === 'UP' || k === 'SP 1' || k === 'CT') hi = (hi + n - 1) % n;
-  else if (k === 'F1' || k === 'SP 1 2 3') hi = 0; else if (k === 'SP 4 5 6') hi = n - 1;
-  else { say('아래 스크롤로 다음 단계, 위 스크롤로 이전 단계, 엔터로 시작합니다.'); return; }
-  heroShow();
-}, () => 0);
-$('hero').querySelectorAll('.key').forEach(b => b.tabIndex = -1); /* 탭 키로는 기기 전체가 한 번에 잡히게 */
-function heroShow(quiet) { const t = (hi + 1) + '. ' + LESSONS[hi].t; const u = lcdText(MENU.find(m => m[0] === (LESSONS[hi].path || ['탐색기'])[0]), true); heroPad.lcd(t + (u === LESSONS[hi].t ? '' : '\n' + u)); heroPad.dots(numCells(hi + 1)); if (!quiet) say(t + '. 엔터를 누르면 시작합니다.'); }
+/* 첫 화면의 기기는 보여 주기만 함(누를 수 없음) */
+$('hero').innerHTML = '<div class="pad" role="img" aria-label="한소네 6 윗면 그림"><div aria-hidden="true">' + device(false, '탐색기 (f) f1-f', HELLO) + '</div></div>';
 
 let ri = 0;
 function records() {
