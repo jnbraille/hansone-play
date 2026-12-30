@@ -231,19 +231,20 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 .bs i{align-self:flex-start;margin:.26em 0 0 -.12em;width:.13em;height:.13em;border-radius:50%;background:#ff8a4a;box-shadow:.3em 0 #ff8a4a,0 .3em #ff8a4a}
 #hero .bs{top:17.7%;font-size:2.25cqw}
 @media(max-width:900px){.bs,#hero .bs{top:18.2%;font-size:11.5px}}
-/* 메뉴 둘러보기 */
-.tour{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"p l" "i l";grid-template-rows:auto 1fr;gap:30px 44px;align-items:start}.tl{grid-area:p}.tr{grid-area:l}.ti{grid-area:i}
-.kh{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;text-align:center;font-size:18px;font-weight:600}.kh span{background:var(--key);border-radius:14px;padding:9px 4px}.kh b{color:var(--link);font-weight:800;margin-right:4px}
-.th{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;margin-bottom:14px}.th h3{font-size:28px}.th .btn{min-height:46px;padding:2px 18px}
-.tr ol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:column;gap:9px 12px}.tr ol.n17{grid-template-rows:repeat(9,auto)}.tr ol.n14{grid-template-rows:repeat(7,auto)}.tr ol.n11{grid-template-rows:repeat(6,auto)}.tr ol:is(.n7,.n6,.n4,.n3,.n2,.n1){grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
-.tr li button{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;height:100%;padding:6px 12px;border:0;border-radius:15px;background:var(--pale);text-align:left;font-size:18.5px;font-weight:650;line-height:1.3}.tr li button:hover{background:var(--key)}.tr li button>span:nth-child(2){flex:1}.tr li em{font-style:normal;font-size:15.5px;font-weight:600;color:var(--nt);white-space:nowrap}.tr li span.n{width:34px;height:42px}
-.tr li [aria-current]{background:var(--b);color:#fff}.tr li [aria-current] span.n{background:#fff;color:var(--b)}.tr li [aria-current] em{color:#d5eeea}
-.det.ti{padding:28px 32px}.ti h3{font-size:27px}.ti>p{font-size:21px;line-height:1.6;margin-top:10px;min-height:0}.ti .sk{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:18px;color:var(--g);min-height:52px}.ti .sk.on{color:var(--link);font-weight:650}.ti .sk .kc{display:inline-flex}.ti .act{margin-top:16px}
-[data-theme=contrast] :is(.kh span,.tr li button){border:2px solid #fff}[data-theme=contrast] .tr li [aria-current]{background:#ffe14d;border-color:#ffe14d;color:#000}[data-theme=contrast] .tr li [aria-current] :is(em,span.n){color:#000}[data-theme=contrast] .tr li [aria-current] span.n{background:#ffe14d;border-color:#000}
-@media(max-width:1180px){.tour{gap:24px 26px}.tr li button{font-size:16.5px;padding:5px 9px;gap:8px}.tr li span.n{width:30px;height:38px}.kh{font-size:16px;gap:7px}.det.ti{padding:22px 24px}}
-@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "i" "l";gap:16px}.kh{margin-top:12px;grid-template-columns:1fr 1fr;font-size:16px}.th h3{font-size:22px}.tr li button{min-height:50px;font-size:16px}.ti h3{font-size:22px}.ti>p{font-size:18px}.det.ti{padding:18px}.tr li em{display:none}}
-.lh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.lst .lh h2{margin:0}.tn{font-size:22px;font-weight:650;color:var(--link);margin:-14px 0 24px}
-@media(max-width:900px){.lh{margin-bottom:12px}.lh .btn{min-height:46px;padding:2px 14px;font-size:17px}.tn{font-size:18px;margin:-6px 0 14px}}
+/* 메뉴 둘러보기: 위는 기기와 설명, 아래는 가로로 펼친 메뉴. 한 화면에 들어오게 */
+.tour{display:grid;grid-template-columns:452px minmax(0,1fr);grid-template-areas:"p i" "l l";gap:18px 28px;align-items:stretch}.tl{grid-area:p}.tr{grid-area:l}.ti{grid-area:i}
+.kh{display:grid;grid-template-columns:repeat(4,auto);gap:7px;margin-top:14px;text-align:center;font-size:16px;font-weight:600}.kh span{background:var(--key);border-radius:11px;padding:6px 4px;white-space:nowrap}.kh b{color:var(--link);font-weight:800;margin-right:3px}
+.th{display:flex;align-items:center;gap:20px;min-height:42px;margin-bottom:8px}.th h3{font-size:24px}.th .btn{min-height:40px;padding:0 16px;font-size:17px}.th .tn{margin:0 0 0 auto;font-size:17.5px;font-weight:600}
+.tr ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:50px;gap:8px;min-height:166px;align-content:start}
+.tr li button{display:flex;align-items:center;gap:9px;width:100%;height:100%;padding:3px 10px;border:0;border-radius:13px;background:var(--pale);text-align:left;font-size:17px;font-weight:650;line-height:1.2;letter-spacing:-.02em}.tr li button:hover{background:var(--key)}.tr li em{display:block;font-style:normal;font-size:14px;font-weight:600;color:var(--nt);letter-spacing:0;margin-top:1px}.tr li span.n{width:28px;height:35px;font-size:15.5px;border-radius:14px;letter-spacing:0}
+.tr li button[aria-current],.tr li button[aria-current]:hover{background:var(--b);color:#fff}.tr li [aria-current] span.n{background:#fff;color:var(--b)}.tr li [aria-current] em{color:#d5eeea}
+.det.ti{padding:22px 30px;display:flex;flex-direction:column}.ti h3{font-size:27px}.ti>p{font-size:20.5px;line-height:1.5;margin-top:8px;min-height:0}.ti .sk{display:flex;flex-wrap:wrap;align-items:center;font-size:17.5px;color:var(--g);min-height:52px;margin-top:12px}.ti .sk.on{color:var(--link);font-weight:650}.ti .sk .kc{display:inline-flex}.ti .act{margin-top:auto;padding-top:14px}
+#v-practice .tt .w{min-height:96px;padding:16px 0}#v-practice .body:has(.tour){padding:22px 0 30px}
+[data-theme=contrast] :is(.kh span,.tr li button){border:2px solid #fff}[data-theme=contrast] .tr li button[aria-current],[data-theme=contrast] .tr li button[aria-current]:hover{background:#ffe14d;border-color:#ffe14d;color:#000}[data-theme=contrast] .tr li [aria-current] :is(em,span.n){color:#000}[data-theme=contrast] .tr li [aria-current] span.n{background:#ffe14d;border-color:#000}
+@media(max-width:1180px){.tour{grid-template-columns:350px minmax(0,1fr);gap:14px 18px}.kh{grid-template-columns:repeat(2,1fr)!important}.kh{font-size:14.5px;gap:5px}.tr ol{grid-template-columns:repeat(5,minmax(0,1fr));min-height:224px}.tr li button{font-size:16px;padding:3px 7px;gap:7px}.det.ti{padding:18px 22px}.ti>p{font-size:18.5px}.ti .act .btn{font-size:16.5px;padding:2px 10px;min-height:48px}}
+@media(max-width:900px){.tour{grid-template-columns:minmax(0,1fr);grid-template-areas:"p" "i" "l";gap:14px}.kh{grid-template-columns:repeat(4,1fr)!important;font-size:14px}.kh b{display:block;margin:0}.th{flex-wrap:wrap;gap:4px 12px}.th h3{font-size:21px}.th .tn{margin:0;width:100%;font-size:16px}.tr ol{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(48px,auto);min-height:0}.ti h3{font-size:22px}.ti>p{font-size:18px}.det.ti{padding:16px 18px}#v-practice .tt .w{padding:12px 0;min-height:0}}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.lst .lh h2{margin:0}.tn{color:var(--link)}
+@media(max-width:900px){.lh{margin-bottom:12px}.lh .btn{min-height:46px;padding:2px 14px;font-size:17px}}
 .lst .lh .btn{display:inline-flex;height:auto;min-height:54px;padding:4px 26px;white-space:nowrap}.kp{display:inline-flex;align-items:center;gap:10px}.ti .sk{gap:12px 26px}
 @media(max-width:900px){.lst .lh .btn{min-height:46px;padding:2px 14px;font-size:17px}}
 /* 머리글: 윗줄은 로고와 사이트 이름, 아랫줄은 메뉴 */
@@ -756,8 +757,8 @@ function practice(focus) {
 /* 메뉴 둘러보기: 문제 없이 기기와 목록을 함께 움직이며 구경합니다. */
 function menuTour(box) {
   let inn = false, a = 0, b = 0;
-  box.innerHTML = '<p class="tn"><span class="ms">마우스로</span><span class="tc">손가락으로</span> 기기의 키나 메뉴 목록을 마음껏 눌러 보세요. 틀리는 것은 없습니다.</p><div class="tour"><div class="tl"><div data-p></div><p class="kh"><span><b>◀ Ctrl</b> 이전</span><span><b>Alt ▶</b> 다음</span><span><b>엔터</b> 들어가기</span><span><b>F4</b> 나가기</span></p></div>' +
-    '<div class="tr"><div class="th"><h3 data-t></h3><button type="button" class="btn l" data-u>◀ 프로그램 메뉴로</button></div><ol data-l></ol></div>' +
+  box.innerHTML = '<div class="tour"><div class="tl"><div data-p></div><p class="kh"><span><b>◀ Ctrl</b> 이전</span><span><b>Alt ▶</b> 다음</span><span><b>엔터</b> 들어가기</span><span><b>F4</b> 나가기</span></p></div>' +
+    '<div class="tr"><div class="th"><h3 data-t></h3><button type="button" class="btn l" data-u>◀ 프로그램 메뉴로</button><p class="tn"><span class="ms">마우스로</span><span class="tc">손가락으로</span> 마음껏 눌러 보세요.</p></div><ol data-l></ol></div>' +
     '<div class="det ti"><h3 data-n></h3><p data-d></p><p class="sk" data-s></p><div class="act"></div></div></div>';
   const g = x => box.querySelector('[' + x + ']'), list = () => inn ? MENU[a][2] : MENU, idx = () => inn ? b : a, it = () => list()[idx()];
   const enter = () => { if (!inn && MENU[a][2]) { inn = true; b = 0; draw(); } else { const t = '실제 기기에서는 여기서 엔터를 누르면 ' + it()[0] + ' 화면이 열립니다.'; note(t); } };
@@ -777,7 +778,7 @@ function menuTour(box) {
     const m = it(), sub = !inn && m[2], n = list().length, li = LESSONS.findIndex(l => (l.path || []).includes(MENU[a][0]));
     pad.lcd(lcdText(m, !inn));
     g('data-t').textContent = inn ? MENU[a][0] : '프로그램 메뉴'; g('data-u').hidden = !inn;
-    g('data-l').className = 'n' + n; g('data-l').innerHTML = list().map((x, i) => '<li><button type="button"' + (i === idx() ? ' aria-current="true"' : '') + '><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(x[0]) + '</span>' + (!inn && x[2] ? '<em>' + x[2].length + '개</em>' : '') + '</button></li>').join('');
+    g('data-l').className = 'n' + n; g('data-l').innerHTML = list().map((x, i) => '<li><button type="button"' + (i === idx() ? ' aria-current="true"' : '') + '><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(x[0]) + (!inn && x[2] ? '<em>세부 메뉴 ' + x[2].length + '개</em>' : '') + '</span>' + '</button></li>').join('');
     [...g('data-l').querySelectorAll('button')].forEach((e, i) => e.onclick = () => { if (i === idx() && !inn && MENU[i][2]) { enter(); g('data-l').querySelector('button').focus(); return; } go(i); g('data-l').querySelectorAll('button')[i].focus(); });
     g('data-n').textContent = m[0]; g('data-d').textContent = MDESC[m[0]] || '';
     g('data-s').classList.remove('on'); g('data-s').innerHTML = (m[1] ? '<span class="kp">바로 가는 키 <span class="kc">' + chordHtml(m[1]) + '</span></span>' : '') + (!inn ? '<span class="kp">메뉴에서 찾는 글자 <span class="kc">' + chordHtml(MHOT[m[0]]) + '</span></span>' : '');
