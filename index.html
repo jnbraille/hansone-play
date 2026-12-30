@@ -190,13 +190,12 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 @media(max-width:900px){.pn2 b{font-size:26px}.pn2{font-size:17px;gap:6px}}
 @media(min-width:1181px){.kc li{grid-template-columns:41% minmax(0,1fr)}.kc li>:first-child{padding:12px 14px}.kc .cap{font-size:18.5px;padding:3px 10px;gap:8px}.kc .caps{gap:7px 4px}.kc .dots{gap:3px}}
 [data-theme=contrast] .btn.l:hover{color:#000}
-/* 키 조합은 모두 한 줄, 상자 높이는 모두 같게 */
-.kc{grid-auto-rows:1fr}
-@media(min-width:1181px){.kc li{grid-template-columns:45% minmax(0,1fr)}.kc li>:first-child{padding:12px}}
-@media(min-width:901px) and (max-width:1180px){.kc li{grid-template-columns:49% minmax(0,1fr);font-size:19px}.kc li>:first-child{padding:12px 10px}.kc li>:last-child{padding-left:16px}.kc .cap{font-size:17px;padding:3px 8px;gap:7px}.kc .caps{gap:7px 3px}}
-.kc .tight{gap:6px 2px}.kc .tight .cap{padding-inline:7px;gap:5px;letter-spacing:-.05em}.kc .tight2 .cap{font-size:15px;padding-inline:5px;gap:4px}.kc .tight2 .dots{grid-template-columns:8px 8px;gap:3px}.kc .tight2 .dots i{width:8px;height:8px}
-@media(max-width:900px){.kc li{grid-template-columns:50% minmax(0,1fr)}.kc li>:first-child{padding:9px 7px}.kc li>:last-child{padding:9px 8px 9px 12px}.kc .tight2 .cap{font-size:13.5px;padding-inline:4px}}
-.kd{display:block;width:max-content;max-width:100%}.kd[style*=nowrap]{max-width:none}
+/* 키 조합은 모두 같은 크기로 한 줄: 가장 긴 조합에 맞춰 키 칸 폭을 정함 */
+.kc{grid-auto-rows:1fr}.kd{display:block}
+@media(min-width:1321px){.kc li{grid-template-columns:326px minmax(0,1fr)}.kc li>:first-child{padding:12px 14px}.kc li>:last-child{padding:12px 8px 12px 20px}}
+@media(min-width:1181px) and (max-width:1320px){.kc li{grid-template-columns:292px minmax(0,1fr);font-size:19px}.kc li>:first-child{padding:12px}.kc li>:last-child{padding:12px 6px 12px 16px}.kc .cap{font-size:16.5px;padding:3px 8px;gap:7px}.kc .caps{gap:7px 3px}}
+@media(min-width:901px) and (max-width:1180px){.kc{gap:12px 14px}.kc li{grid-template-columns:55% minmax(0,1fr);font-size:17px}.kc li>:first-child{padding:12px 8px}.kc li>:last-child{padding:12px 4px 12px 12px}.kc .cap{font-size:14.5px;padding:3px 6px;gap:6px}.kc .caps{gap:7px 2px}.kc .dots{grid-template-columns:9px 9px;gap:3px}.kc .dots i{width:9px;height:9px}}
+@media(max-width:900px){.kc li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.kc li>:first-child{padding:9px 12px}.kc li>:last-child{padding:9px 14px 11px}.kc .cap{font-size:16px}}
 /* 머리글: 윗줄은 로고와 사이트 이름, 아랫줄은 메뉴 */
 @media(min-width:901px){.hd{gap:0 26px;padding-top:16px}.lg{grid-row:1;margin-bottom:14px}.hd h1{align-self:center;margin-bottom:14px;line-height:1.1}.logo{font-size:54px;font-weight:800}.cnt,.fund,.ctl{margin-bottom:14px}.nav{grid-column:1/-1;grid-row:2;margin:0;border-top:1px solid var(--l);font-size:22px}.nav a{padding:15px 10px 13px}}
 @media(min-width:901px) and (max-width:1180px){.hd{gap:0 20px}.logo{font-size:44px}.nav{font-size:20px}.lg{grid-row:1/3}.hd h1,.cnt,.ctl{grid-row:1;margin-bottom:0;align-self:end}.ctl{grid-column:5}.fund{grid-column:2/-1;grid-row:2;text-align:left;font-size:17px;margin:4px 0 14px}.nav{grid-row:3}}
@@ -281,17 +280,17 @@ const LESSONS = [
  ["스크롤 키","점자 디스플레이 양옆에 캡슐 모양의 위·아래 스크롤 키가 한 쌍씩 있습니다."],
  ["전면","왼쪽부터 키 잠금 스위치, 미디어 모드 스위치, 미디어 버튼 다섯 개, 전원 버튼 순서입니다."]],
  steps:["점자 디스플레이가 몸에 가장 가깝도록 기기를 책상에 놓습니다.","양손 검지를 1점과 4점에 올립니다. 왼손은 1·2·3점, 오른손은 4·5·6점을 맡습니다.","엄지로 스페이스를 찾고, 양옆의 콘트롤과 알트, 그 바깥의 펑션키를 만져 봅니다.","아래로 내려와 커서 라우팅 키와 점자 칸, 양옆의 스크롤 키를 확인합니다."],
- keys:[["F1","스페이스 줄 맨 왼쪽","스페이스 줄에서 맨 왼쪽에 있는 펑션키를 눌러 보세요."],["F4","스페이스 줄 맨 오른쪽","스페이스 줄에서 맨 오른쪽에 있는 펑션키를 눌러 보세요."],["CT","스페이스 바로 왼쪽","스페이스 바로 왼쪽에 있는 키를 눌러 보세요."],["AL","스페이스 바로 오른쪽","스페이스 바로 오른쪽에 있는 키를 눌러 보세요."],["BS","3점 왼쪽","백스페이스를 눌러 보세요."],["EN","6점 오른쪽","엔터를 눌러 보세요."],["1","왼손 검지 자리","1점을 눌러 보세요."],["6","오른손 약지 자리","6점을 눌러 보세요."],["DN","점자 디스플레이 양옆의 아래쪽 키","아래 스크롤 키를 눌러 보세요."]],
+ keys:[["F1","스페이스 줄 맨 왼쪽","스페이스 줄에서 맨 왼쪽에 있는 펑션키를 눌러 보세요."],["F4","스페이스 줄 맨 오른쪽","스페이스 줄에서 맨 오른쪽에 있는 펑션키를 눌러 보세요."],["CT","스페이스 바로 왼쪽","스페이스 바로 왼쪽에 있는 키를 눌러 보세요."],["AL","스페이스 바로 오른쪽","스페이스 바로 오른쪽에 있는 키를 눌러 보세요."],["BS","3점 왼쪽","백스페이스를 눌러 보세요."],["EN","6점 오른쪽","엔터를 눌러 보세요."],["1","왼손 검지 자리","1점을 눌러 보세요."],["6","오른손 약지 자리","6점을 눌러 보세요."],["DN","점자 칸 양옆의 아래쪽 키","아래 스크롤 키를 눌러 보세요."]],
  quiz:[["한소네 6의 점자 디스플레이는 몇 칸인가요?",["32칸","20칸","40칸"],"점자 셀은 32개이고, 커서 라우팅 키도 32개입니다."],["커서 라우팅 키는 어디에 있나요?",["점자 칸마다 바로 위","스페이스 바로 아래","기기 왼쪽 측면"],"문서를 편집할 때 누르면 그 칸의 글자로 커서가 옮겨 갑니다."],["전면에서 맨 오른쪽에 있는 것은 무엇인가요?",["전원 버튼","키 잠금 스위치","미디어 모드 스위치"],"전면은 키 잠금, 미디어 모드, 미디어 버튼, 전원 버튼 순서입니다."]]},
 {t:"기본 기능", s:"전원, 펑션키, 이동", go:"학습하기",
  intro:"어떤 프로그램을 쓰든 기본 조작은 같습니다. F1으로 프로그램 메뉴를 열고, 스페이스-4점과 스페이스-1점으로 움직이고, 엔터로 실행하고, F4로 이전 위치에 돌아갑니다.",
  points:[["전원","삐 소리가 나고 진동이 느껴질 때까지 전원 버튼을 길게 누르면 켜집니다. 켜진 뒤 짧게 누르면 절전 모드가 되고, 길게 누르면 전원을 완전히 끌 수 있습니다."],
- ["펑션키 네 개","F1은 프로그램 메뉴, F2는 지금 프로그램의 메뉴, F3은 탭, F4는 취소(이스케이프)입니다."],
+ ["펑션키 네 개","F1은 프로그램 메뉴, F2는 지금 프로그램의 메뉴, F3은 탭, F4는 취소(이스케이프)입니다. F2 대신 스페이스-M을 눌러도 같습니다."],
  ["함께 누르는 키","설명서에서 붙임표(-)로 이어진 키는 동시에 눌렀다 떼라는 뜻입니다. 스페이스-4점은 스페이스와 4점을 함께 누릅니다."],
  ["배터리","15퍼센트 아래로 떨어지면 알려 줍니다. 5퍼센트 아래에서 전원을 연결하지 않으면 1분 안에 슬립 모드로 바뀌고, 2퍼센트가 되면 꺼집니다."],
  ["한손 모드","한 손으로 입력할 때 백스페이스-1-2-3점으로 켜고 끕니다."]],
  steps:["F1을 눌러 프로그램 메뉴를 엽니다. 첫 항목은 탐색기입니다.","스페이스-4점을 누를 때마다 다음 항목으로 이동합니다.","스페이스-1점으로 이전 항목에 돌아갑니다.","엔터로 실행하고, 하위 메뉴에서는 F4로 프로그램 메뉴에 돌아갑니다."],
- keys:[["F1","프로그램 메뉴 열기","프로그램 메뉴를 열어 보세요."],["F2","지금 프로그램의 메뉴 열기(스페이스-M도 같음)","지금 쓰는 프로그램의 메뉴를 열어 보세요."],["SP+4","다음 줄·항목으로","다음 항목으로 이동해 보세요."],["SP+1","이전 줄·항목으로","이전 항목으로 이동해 보세요."],["SP+123","문서·목록의 처음으로","목록의 처음으로 이동해 보세요."],["SP+456","문서·목록의 끝으로","목록의 끝으로 이동해 보세요."],["F3","다음 콘트롤로(탭)","대화 상자에서 다음 콘트롤로 이동해 보세요."],["SP+F3","이전 콘트롤로(시프트-탭)","대화 상자에서 이전 콘트롤로 이동해 보세요."],["F4","취소(스페이스-E도 같음)","취소하고 이전 위치로 돌아가 보세요."],["SP+z","앱 끝내기","프로그램을 끝내 보세요."],["SP+r","현재 항목 반복","현재 항목을 다시 들어 보세요."],["SP+h","온라인 도움말","지금 프로그램의 도움말을 열어 보세요."],["SP+16","전원 상태 표시","전원 상태를 확인해 보세요."],["F1+F4","실행 중인 앱 목록","실행 중인 앱 목록을 불러와 보세요."],["F2+F3","실행 중인 다음 앱으로 전환"],["BS+123","한손 모드 켜기·끄기"]],
+ keys:[["F1","프로그램 메뉴 열기","프로그램 메뉴를 열어 보세요."],["F2","지금 프로그램의 메뉴 열기","지금 쓰는 프로그램의 메뉴를 열어 보세요."],["SP+4","다음 줄·항목으로","다음 항목으로 이동해 보세요."],["SP+1","이전 줄·항목으로","이전 항목으로 이동해 보세요."],["SP+123","문서·목록의 처음으로","목록의 처음으로 이동해 보세요."],["SP+456","문서·목록의 끝으로","목록의 끝으로 이동해 보세요."],["F3","다음 콘트롤로(탭)","대화 상자에서 다음 콘트롤로 이동해 보세요."],["SP+F3","이전 콘트롤로(시프트-탭)","대화 상자에서 이전 콘트롤로 이동해 보세요."],["F4","취소(스페이스-E도 같음)","취소하고 이전 위치로 돌아가 보세요."],["SP+z","앱 끝내기","프로그램을 끝내 보세요."],["SP+r","현재 항목 반복","현재 항목을 다시 들어 보세요."],["SP+h","온라인 도움말","지금 프로그램의 도움말을 열어 보세요."],["SP+16","전원 상태 표시","전원 상태를 확인해 보세요."],["F1+F4","실행 중인 앱 목록","실행 중인 앱 목록을 불러와 보세요."],["F2+F3","실행 중인 다음 앱으로 전환"],["BS+123","한손 모드 켜기·끄기"]],
  quiz:[["어디서든 프로그램 메뉴를 여는 키는?",["F1","F2","F3"],"F2는 지금 쓰는 프로그램의 메뉴, F3은 탭입니다."],["대화 상자에서 다음 콘트롤로 옮길 때 쓰는 키는?",["F3","F1","백스페이스"],"F3은 탭과 같고, 스페이스-4-5점으로도 할 수 있습니다."],["‘스페이스-4점’은 어떻게 누르나요?",["스페이스와 4점을 동시에 누른다","스페이스를 떼고 4점을 누른다","4점을 네 번 이어서 누른다"],"붙임표(-)로 이어진 키는 함께 눌렀다가 함께 뗍니다."]]},
 {t:"탐색기", s:"파일과 폴더 관리", go:"학습하기", path:["탐색기"],
  intro:"탐색기는 파일과 폴더를 찾고, 복사하고, 정리하는 프로그램입니다. 프로그램 메뉴의 첫 항목이라 F1을 누르고 바로 엔터하면 열립니다.",
@@ -315,7 +314,7 @@ const LESSONS = [
  intro:"한소네 6에서 바로 메일을 받고 보내는 프로그램입니다. 처음 한 번은 메일 계정을 등록해야 합니다.",
  points:[["계정 등록","엔터-M으로 계정 관리를 열고 엔터-A로 추가합니다. 서버 종류에서 네이버, 다음, 구글 등을 고르면 서버 정보가 자동으로 입력됩니다."],["메일 주소는 컴퓨터 점자로","수신자와 참조자 칸은 컴퓨터 점자로, 제목과 본문은 일반 점자로 입력합니다."],["보내지 못한 메일","발송에 실패한 메일은 보낼 편지함에 저장됩니다."],["인터넷 연결","메일이 안 되면 먼저 인터넷 연결을 확인하세요."]],
  steps:["F1-E로 이메일을 실행합니다.","엔터-W를 눌러 메일 작성을 엽니다.","수신자에 메일 주소를 입력합니다.","F3으로 제목과 본문으로 옮겨 가며 내용을 입력합니다.","엔터-S를 눌러 보냅니다."],
- keys:[["F1+e","이메일 실행","이메일을 바로 실행해 보세요."],["EN+m","계정 관리 열기","계정 관리를 열어 보세요."],["EN+n","새 메일 확인","새 메일을 확인해 보세요."],["EN+w","메일 작성","메일 작성을 시작해 보세요."],["EN+s","보내기(작성 중)","작성한 메일을 보내 보세요."],["EN+f","첨부 파일(작성 중) / 전달(목록에서)","작성 중인 메일에 파일을 첨부해 보세요."],["EN+l","주소 검색(작성 중)","받는 사람을 주소록에서 검색해 보세요."],["EN+r","회신","받은 메일에 회신해 보세요."],["BS+r","전체 회신"],["SP+d","현재 메일 삭제","현재 메일을 삭제해 보세요."],["EN+345","다음 편지함"],["EN+126","이전 편지함"]],
+ keys:[["F1+e","이메일 실행","이메일을 바로 실행해 보세요."],["EN+m","계정 관리 열기","계정 관리를 열어 보세요."],["EN+n","새 메일 확인","새 메일을 확인해 보세요."],["EN+w","메일 작성","메일 작성을 시작해 보세요."],["EN+s","보내기(작성 중)","작성한 메일을 보내 보세요."],["EN+f","작성 중 첨부 / 목록에서 전달","작성 중인 메일에 파일을 첨부해 보세요."],["EN+l","주소 검색(작성 중)","받는 사람을 주소록에서 검색해 보세요."],["EN+r","회신","받은 메일에 회신해 보세요."],["BS+r","전체 회신"],["SP+d","현재 메일 삭제","현재 메일을 삭제해 보세요."],["EN+345","다음 편지함"],["EN+126","이전 편지함"]],
  quiz:[["이메일을 처음 쓸 때 먼저 할 일은?",["메일 계정 등록","휴지통 비우기","편지함 삭제"],"엔터-M으로 계정 관리를 열어 등록합니다."],["수신자 칸에는 메일 주소를 어떻게 입력하나요?",["컴퓨터 점자로","한글 약자로","수표를 붙여서"],"제목과 본문은 일반 점자로 입력합니다."],["작성한 메일을 보내는 키는?",["엔터-S","엔터-W","엔터-N"],"엔터-W는 메일 작성, 엔터-N은 새 메일 확인입니다."]]},
 {t:"미디어 센터", s:"음악, 라디오, 데이지", go:"학습하기", path:["미디어 센터"],
  intro:"음악과 라디오, 데이지 도서를 듣고 소리를 녹음하는 메뉴입니다. 전면의 미디어 버튼으로도 조작할 수 있습니다.",
@@ -384,10 +383,6 @@ const pad2 = n => String(n).padStart(2, '0');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* ‘ ’로 묶은 이름은 화면에서는 색 띠로 보여 주고, 읽어 줄 때는 기호를 뺍니다. */
 const hiQ = t => esc(t).replace(/‘([^’]*)’/g, '<b class="hi">$1</b>'), plain = t => String(t).replace(/[‘’]/g, '');
-/* 한 줄에 안 들어가는 긴 키 조합만 조금 좁혀서 모든 줄을 같은 배열로 맞춥니다. */
-const fitCaps = box => { box.querySelectorAll('.kd').forEach(d => { d.style.cssText = ''; if (small.matches) return; const max = d.parentNode.clientWidth - parseFloat(getComputedStyle(d.parentNode).paddingLeft) - 12; d.style.whiteSpace = 'nowrap'; const w = d.scrollWidth, f = parseFloat(getComputedStyle(d).fontSize); if (w > max) { d.style.letterSpacing = '-.045em'; const w2 = d.scrollWidth, s = Math.floor(f * max / w2 * 10) / 10; if (w2 > max && s < 16) d.style.cssText = ''; else if (w2 > max) d.style.fontSize = s + 'px'; } }); box.querySelectorAll('.kc .caps').forEach(c => { c.className = 'caps'; const one = c.firstChild.offsetHeight * 1.5; if (c.offsetHeight > one) { c.classList.add('tight'); if (c.offsetHeight > one) c.classList.add('tight2'); } }); };
-let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitCaps(document), 150); });
-if (document.fonts) document.fonts.ready.then(() => fitCaps(document));
 const say = t => { t = plain(t); $('live').textContent = ''; setTimeout(() => $('live').textContent = t, 60); };
 
 /* ---------- 기록 ---------- */
@@ -438,10 +433,11 @@ function device(live, lcd, arr) {
     '<div class="fr" aria-hidden="true">' + [[10.2,'Lock'],[14.6,'Audio'],[19.7,'Unlock'],[25.6,'APP'],[30,'DAISY'],[34.7,'MP3'],[43.6,'◀◀'],[51.4,'●'],[59,'■'],[67,'▶Ⅱ'],[74.6,'▶▶'],[88,'Power']].map(a => '<span style="left:' + a[0] + '%">' + a[1] + '</span>').join('') + '</div></div>';
 }
 const CODE = { KeyF:'1',KeyD:'2',KeyS:'3',KeyJ:'4',KeyK:'5',KeyL:'6',Space:'SP',Backspace:'BS',Enter:'EN',NumpadEnter:'EN',F1:'F1',F2:'F2',F3:'F3',F4:'F4',ControlLeft:'CT',ControlRight:'CT',AltLeft:'AL',AltRight:'AL',ArrowUp:'UP',ArrowDown:'DN' };
-/* box 안에 누를 수 있는 기기를 만들고, 키를 함께 눌렀다 떼면 onChord(Set)를 부른다 */
-function mountPad(box, lcd, onChord, instant) {
-  box.innerHTML = '<div class="pad" tabindex="0" role="application" aria-label="가상 한소네 6. S D F는 3 2 1점, J K L은 4 5 6점입니다. 탭 키로 빠져나갑니다.">' + device(true, lcd) + '</div><div class="act sel"' + (instant ? ' hidden' : '') + '><button type="button" class="btn" data-go>고른 키 누르기</button><button type="button" class="btn l" data-clr>고른 키 지우기</button></div>';
-  const pad = box.firstChild, held = new Set(), chord = new Set(), picked = new Set();
+/* box 안에 누를 수 있는 기기를 만들고, 키를 함께 눌렀다 떼면 onChord(Set)를 부른다.
+   마우스나 터치로 하나씩 고를 때는 rule(고른 키)이 알려 주는 시간(ms) 뒤에 저절로 눌린다. 0이면 바로, null이면 다음 키를 기다린다. */
+function mountPad(box, lcd, onChord, rule) {
+  box.innerHTML = '<div class="pad" tabindex="0" role="application" aria-label="가상 한소네 6. S D F는 3 2 1점, J K L은 4 5 6점입니다. 탭 키로 빠져나갑니다.">' + device(true, lcd) + '</div>';
+  let pickT; const pad = box.firstChild, held = new Set(), chord = new Set(), picked = new Set();
   const paint = s => pad.querySelectorAll('.key').forEach(b => { const on = s.has(b.dataset.k); b.setAttribute('aria-pressed', on); });
   const show = s => { const d = ORDER.filter(k => k.length === 1 && s.has(k)).join(''); pad.querySelector('.cells').innerHTML = cells([d]); };
   const fire = s => { const c = new Set(s); show(c); onChord(c); };
@@ -458,31 +454,33 @@ function mountPad(box, lcd, onChord, instant) {
   pad.addEventListener('blur', () => { held.clear(); chord.clear(); paint(picked); });
   pad.addEventListener('click', e => {
     const b = e.target.closest('.key'); if (!b) return;
-    const k = b.dataset.k; if (instant) { fire(new Set([k])); return; } picked.has(k) ? picked.delete(k) : picked.add(k); paint(picked);
+    if (e.detail) pad.focus({ preventScroll: true }); /* 마우스·터치 뒤에도 키보드가 바로 듣게 */
+    const k = b.dataset.k; clearTimeout(pickT); picked.has(k) ? picked.delete(k) : picked.add(k); paint(picked); if (!picked.size) return;
+    const wait = rule(picked), go = () => { const c = new Set(picked); picked.clear(); paint(picked); fire(c); };
+    if (wait === 0) go(); else if (wait) pickT = setTimeout(() => { if (pad.isConnected && picked.size) go(); }, wait); else show(picked);
   });
-  box.querySelector('[data-go]').onclick = () => { if (!picked.size) { say('먼저 키를 골라 주세요.'); return; } const c = new Set(picked); picked.clear(); paint(picked); fire(c); };
-  box.querySelector('[data-clr]').onclick = () => { picked.clear(); paint(picked); };
   return { focus: () => pad.focus({ preventScroll: true }), lcd: t => pad.querySelector('.lcd').textContent = t, dots: a => pad.querySelector('.cells').innerHTML = cells(a),
     tip: c => { const s = c ? setOf(c) : new Set(); pad.querySelectorAll('.key').forEach(b => b.classList.toggle('tip', s.has(b.dataset.k))); } };
 }
 
 /* ---------- 단축키 연습 (items: {q,c,li}) ---------- */
 function drill(box, items, onEnd) {
-  let i = 0, solved = false, missed = false, right = 0;
+  let i = 0, solved = false, missed = false, right = 0, nextT, autoAt = 0;
   box.innerHTML = '<div class="play"><div class="mn"><div class="meta"><span data-c></span><span data-l></span></div><p class="q" data-q></p></div><div data-p></div><div class="fb"><div class="msg" data-m></div><div class="act"><button type="button" class="btn l" data-h>정답 보기</button><button type="button" class="btn" data-n>건너뛰기</button></div></div></div>';
   const g = a => box.querySelector('[' + a + ']');
   const msg = (t, c) => { g('data-m').innerHTML = hiQ(t); g('data-m').className = 'msg ' + (c || ''); say(t); };
   const miss = () => { if (!missed) { missed = true; score(false); const w = items[i]; if (!rec.wrong.some(x => x.c === w.c && x.q === w.q)) rec.wrong.push({ q: w.q, c: w.c, li: w.li }); save(); } };
   const pad = mountPad(g('data-p'), '한소네 6', s => {
     if (solved) { if (norm(s) === 'EN') next(); return; }
-    const it = items[i], name = pressedName(s); pad.lcd(name);
+    const it = items[i], name = pressedName(s); if (norm(s) === 'EN' && it.c !== 'EN' && Date.now() - autoAt < 1000) return; pad.lcd(name);
     if (norm(s) === norm(setOf(it.c))) {
       solved = true; pad.tip(); if (!missed) { score(true); right++; rec.wrong = rec.wrong.filter(x => !(x.c === it.c && x.q === it.q)); save(); }
-      msg('맞았습니다. ' + full(it.c) + '입니다. 엔터를 누르면 다음으로 갑니다.', 'y'); g('data-n').textContent = i + 1 < items.length ? '다음 문제' : '결과 보기';
+      msg('맞았습니다. ' + full(it.c) + '입니다.', 'y'); nextT = setTimeout(() => { if (box.querySelector('.play') === play && play.offsetParent) { autoAt = Date.now(); next(); } }, 2200); g('data-n').textContent = i + 1 < items.length ? '다음 문제' : '결과 보기';
     } else { miss(); msg(name + ' 키를 눌렀습니다. 다시 눌러 보세요.', 'n'); }
-  });
+  }, p => { if (solved) return 0; const want = setOf(items[i].c); return [...p].some(k => !want.has(k)) || p.size === want.size ? 0 : null; });
   g('data-h').onclick = () => { if (solved) return; miss(); pad.tip(items[i].c); msg('정답은 ' + full(items[i].c) + '입니다. 직접 눌러 보세요.'); pad.focus(); };
-  const next = () => { if (!solved) miss(); i++; i < items.length ? ask(true) : end(); };
+  const play = box.querySelector('.play');
+  const next = () => { clearTimeout(nextT); if (!solved) miss(); i++; i < items.length ? ask(true) : end(); };
   g('data-n').onclick = next;
   function ask(f) {
     solved = missed = false; const it = items[i]; pad.tip(); pad.lcd('키를 눌러 보세요');
@@ -557,7 +555,6 @@ function pager(box, list, row, per) {
   const draw = f => {
     box.innerHTML = '<ul class="kc" tabindex="-1">' + list.slice(pg * per, pg * per + per).map(row).join('') + '</ul>' + (n > 1 ? '<div class="pgr"><button type="button" class="btn l" data-p' + (pg ? '' : ' disabled') + '>이전</button><span class="pn2"><span class="sr">' + n + '쪽 중 ' + (pg + 1) + '쪽</span><span aria-hidden="true"><b>' + (pg + 1) + '</b> / ' + n + '</span><i aria-hidden="true"><u style="width:' + (pg + 1) / n * 100 + '%"></u></i></span><button type="button" class="btn l" data-x' + (pg + 1 < n ? '' : ' disabled') + '>다음</button></div>' : '');
     if (n > 1) { box.querySelector('[data-p]').onclick = () => { pg--; draw(1); }; box.querySelector('[data-x]').onclick = () => { pg++; draw(1); }; }
-    fitCaps(box);
     if (f) { box.querySelector('.kc').focus({ preventScroll: true }); say(n + '쪽 중 ' + (pg + 1) + '쪽'); }
   };
   draw();
@@ -622,7 +619,7 @@ function practice(focus) {
 }
 function menuSim(box, focus) {
   const targets = shuffle(MENU.flatMap((m, a) => (m[2] || []).map((s, b) => ({ a, b, n: s[0], m: m[0] }))));
-  let ti = 0, inn = false, a = 0, b = 0, found = false;
+  let ti = 0, inn = false, a = 0, b = 0, found = false, nextT, autoAt = 0;
   box.innerHTML = '<div class="play"><div class="mn"><div class="meta"><span data-c></span></div><p class="q" data-q></p><p class="crumb" data-b></p></div><div data-p></div><div class="fb"><div class="msg" data-m></div><div class="act"><button type="button" class="btn l" data-h>길 안내</button><button type="button" class="btn" data-n>다른 문제</button></div></div></div>';
   const g = x => box.querySelector('[' + x + ']');
   const list = () => inn ? MENU[a][2] : MENU, idx = () => inn ? b : a;
@@ -630,6 +627,7 @@ function menuSim(box, focus) {
   const pad = mountPad(g('data-p'), '', s => {
     const k = norm(s), T = targets[ti];
     if (found) { if (k === 'EN') next(); return; }
+    if (k === 'EN' && Date.now() - autoAt < 1000) return;
     const mv = d => { const n = list().length; let v = idx() + d; v = (v + n) % n; inn ? b = v : a = v; read(); };
     const go = v => { inn ? b = v : a = v; read(); };
     if (k === 'SP 4' || k === 'DN') mv(1); else if (k === 'SP 1' || k === 'UP') mv(-1);
@@ -639,13 +637,14 @@ function menuSim(box, focus) {
     else if (k === 'SP 1 2 3 5') read();
     else if (k === 'EN') {
       if (!inn && MENU[a][2]) { inn = true; b = 0; read(); }
-      else if (inn && a === T.a && b === T.b) { found = true; score(true); const h = MENU[a][2][b][1]; const t = T.n + '에 도착했습니다.' + (h ? ' 바로 가는 단축키는 ' + full(h) + '입니다.' : '') + ' 엔터를 누르면 다음 문제입니다.'; msg(t, 'y'); say(t); g('data-n').textContent = '다음 문제'; }
+      else if (inn && a === T.a && b === T.b) { found = true; score(true); const h = MENU[a][2][b][1]; const t = T.n + '에 도착했습니다.' + (h ? ' 바로 가는 단축키는 ' + full(h) + '입니다.' : '') ; msg(t, 'y'); say(t); nextT = setTimeout(() => { if (box.querySelector('.play') === play && play.offsetParent) { autoAt = Date.now(); next(); } }, 4000); g('data-n').textContent = '다음 문제'; }
       else { const t = list()[idx()][0] + '입니다. 찾는 항목이 아니에요. 계속 찾아보세요.'; msg(t, 'n'); say(t); }
     } else { const t = pressedName(s) + ' 키는 이 연습에서 쓰지 않습니다.'; msg(t); say(t); }
-  });
+  }, p => p.has('SP') ? p.size > 1 ? 550 : null : [...p].some(k => k.length > 1) ? 0 : null);
   function read(pre) { const t = list()[idx()][0] + (!inn && MENU[a][2] ? ' 메뉴' : ''); pad.lcd(t + '  ' + (idx() + 1) + '/' + list().length); g('data-b').textContent = '현재 위치: 프로그램 메뉴' + (inn ? ' › ' + MENU[a][0] : '') + ' › ' + list()[idx()][0]; msg(pre || ''); say((pre || '') + t + ', ' + list().length + '개 중 ' + (idx() + 1)); }
   function ask(f) { found = inn = false; a = b = 0; const T = targets[ti]; g('data-c').textContent = '메뉴 찾기 ' + (ti + 1); const t = '‘' + T.n + '’ 항목을 찾아 엔터를 누르세요.'; g('data-q').innerHTML = hiQ(t); g('data-n').textContent = '다른 문제'; if (f) pad.focus(); read(); if (f) say(t + ' 지금은 프로그램 메뉴의 탐색기에 있습니다.'); }
-  const next = () => { ti = (ti + 1) % targets.length; ask(true); };
+  const play = box.querySelector('.play');
+  const next = () => { clearTimeout(nextT); ti = (ti + 1) % targets.length; ask(true); };
   g('data-n').onclick = next;
   g('data-h').onclick = () => { const T = targets[ti], t = '‘' + T.m + '’ 메뉴 안의 ' + (T.b + 1) + '번째 항목입니다. 스페이스-4점으로 ‘' + T.m + '’까지 내려가 엔터로 들어가세요.'; msg(t); say(t); pad.focus(); };
   ask(focus);
@@ -713,7 +712,7 @@ const heroPad = mountPad($('hero'), '', s => {
   else if (k === 'F1' || k === 'SP 1 2 3') hi = 0; else if (k === 'SP 4 5 6') hi = n - 1;
   else { heroPad.lcd('▼ 다음  ▲ 이전  엔터 시작'); say('아래 스크롤로 다음 단계, 위 스크롤로 이전 단계, 엔터로 시작합니다.'); return; }
   heroShow();
-}, true);
+}, () => 0);
 $('hero').querySelectorAll('.key').forEach(b => b.tabIndex = -1); /* 탭 키로는 기기 전체가 한 번에 잡히게 */
 function heroShow(quiet) { const t = (hi + 1) + '. ' + LESSONS[hi].t; heroPad.lcd(t); heroPad.dots(numCells(hi + 1)); if (!quiet) say(t + '. 엔터를 누르면 시작합니다.'); }
 
