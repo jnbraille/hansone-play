@@ -190,6 +190,13 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 @media(max-width:900px){.pn2 b{font-size:26px}.pn2{font-size:17px;gap:6px}}
 @media(min-width:1181px){.kc li{grid-template-columns:41% minmax(0,1fr)}.kc li>:first-child{padding:12px 14px}.kc .cap{font-size:18.5px;padding:3px 10px;gap:8px}.kc .caps{gap:7px 4px}.kc .dots{gap:3px}}
 [data-theme=contrast] .btn.l:hover{color:#000}
+/* 키 조합은 모두 한 줄, 상자 높이는 모두 같게 */
+.kc{grid-auto-rows:1fr}
+@media(min-width:1181px){.kc li{grid-template-columns:45% minmax(0,1fr)}.kc li>:first-child{padding:12px}}
+@media(min-width:901px) and (max-width:1180px){.kc li{grid-template-columns:49% minmax(0,1fr);font-size:19px}.kc li>:first-child{padding:12px 10px}.kc li>:last-child{padding-left:16px}.kc .cap{font-size:17px;padding:3px 8px;gap:7px}.kc .caps{gap:7px 3px}}
+.kc .tight{gap:6px 2px}.kc .tight .cap{padding-inline:7px;gap:5px;letter-spacing:-.05em}.kc .tight2 .cap{font-size:15px;padding-inline:5px;gap:4px}.kc .tight2 .dots{grid-template-columns:8px 8px;gap:3px}.kc .tight2 .dots i{width:8px;height:8px}
+@media(max-width:900px){.kc li{grid-template-columns:50% minmax(0,1fr)}.kc li>:first-child{padding:9px 7px}.kc li>:last-child{padding:9px 8px 9px 12px}.kc .tight2 .cap{font-size:13.5px;padding-inline:4px}}
+.kd{display:block;width:max-content;max-width:100%}.kd[style*=nowrap]{max-width:none}
 /* 머리글: 윗줄은 로고와 사이트 이름, 아랫줄은 메뉴 */
 @media(min-width:901px){.hd{gap:0 26px;padding-top:16px}.lg{grid-row:1;margin-bottom:14px}.hd h1{align-self:center;margin-bottom:14px;line-height:1.1}.logo{font-size:54px;font-weight:800}.cnt,.fund,.ctl{margin-bottom:14px}.nav{grid-column:1/-1;grid-row:2;margin:0;border-top:1px solid var(--l);font-size:22px}.nav a{padding:15px 10px 13px}}
 @media(min-width:901px) and (max-width:1180px){.hd{gap:0 20px}.logo{font-size:44px}.nav{font-size:20px}.lg{grid-row:1/3}.hd h1,.cnt,.ctl{grid-row:1;margin-bottom:0;align-self:end}.ctl{grid-column:5}.fund{grid-column:2/-1;grid-row:2;text-align:left;font-size:17px;margin:4px 0 14px}.nav{grid-row:3}}
@@ -377,6 +384,10 @@ const pad2 = n => String(n).padStart(2, '0');
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* ‘ ’로 묶은 이름은 화면에서는 색 띠로 보여 주고, 읽어 줄 때는 기호를 뺍니다. */
 const hiQ = t => esc(t).replace(/‘([^’]*)’/g, '<b class="hi">$1</b>'), plain = t => String(t).replace(/[‘’]/g, '');
+/* 한 줄에 안 들어가는 긴 키 조합만 조금 좁혀서 모든 줄을 같은 배열로 맞춥니다. */
+const fitCaps = box => { box.querySelectorAll('.kd').forEach(d => { d.style.cssText = ''; if (small.matches) return; const max = d.parentNode.clientWidth - parseFloat(getComputedStyle(d.parentNode).paddingLeft) - 12; d.style.whiteSpace = 'nowrap'; const w = d.scrollWidth, f = parseFloat(getComputedStyle(d).fontSize); if (w > max) { d.style.letterSpacing = '-.045em'; const w2 = d.scrollWidth, s = Math.floor(f * max / w2 * 10) / 10; if (w2 > max && s < 16) d.style.cssText = ''; else if (w2 > max) d.style.fontSize = s + 'px'; } }); box.querySelectorAll('.kc .caps').forEach(c => { c.className = 'caps'; const one = c.firstChild.offsetHeight * 1.5; if (c.offsetHeight > one) { c.classList.add('tight'); if (c.offsetHeight > one) c.classList.add('tight2'); } }); };
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => fitCaps(document), 150); });
+if (document.fonts) document.fonts.ready.then(() => fitCaps(document));
 const say = t => { t = plain(t); $('live').textContent = ''; setTimeout(() => $('live').textContent = t, 60); };
 
 /* ---------- 기록 ---------- */
@@ -494,9 +505,42 @@ function result(box, h, p, btns) {
    고르기(picker): 항목 버튼을 누르면 옆 칸의 설명만 바뀝니다. 화면은 움직이지 않습니다.
    쪽 넘기기(pager): 목록을 한 화면에 들어갈 만큼만 보여 줍니다. */
 const tabs = (box, names, now, go) => { box.innerHTML = names.map((n, i) => '<button type="button" aria-pressed="' + (i === now) + '">' + n + '</button>').join(''); [...box.children].forEach((b, i) => b.onclick = () => { go(i); if (box.children[i]) box.children[i].focus(); }); };
+let talkNo = 0;
 const canTalk = !!window.speechSynthesis;
-const stopTalk = () => { if (canTalk) speechSynthesis.cancel(); };
-const talk = t => { stopTalk(); const u = new SpeechSynthesisUtterance(plain(t)); u.lang = 'ko-KR'; speechSynthesis.speak(u); };
+const stopTalk = () => { talkNo++; clearTimeout(talkT); if (canTalk) speechSynthesis.cancel(); };
+/* 음성: 기기에 있는 한국어 목소리 가운데 가장 자연스러운 것을 고르고, 기호는 말로 바꿔 문장마다 끊어 읽습니다. */
+const badVoice = new Set;
+const voiceScore = v => { const n = v.name; return badVoice.has(v.voiceURI) ? -1 : /natural|neural|online/i.test(n) ? 6 : /premium|enhanced|siri|고품질|향상/i.test(n) ? 5 : /google/i.test(n) ? 4 : /heami|espeak/i.test(n) ? 1 : 2; };
+const bestVoice = () => speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+if (canTalk) speechSynthesis.getVoices();
+const FN = { 1: '일', 2: '이', 3: '삼', 4: '사' };
+const spoken = t => plain(t)
+  .replace(/재생·일시정지/g, '재생 일시정지').replace(/(\d)\/(\d)/g, '$1 슬래시 $2').replace(/cm/g, '센티미터')
+  .replace(/F([1-4])(?!\d)(으로)?/g, (m, n, p) => '에프' + FN[n] + (p ? n === '3' ? '으로' : '로' : ''))
+  .replace(/^(\d+)\. /, '$1번, ').replace(/\([-*]\)/g, '').replace(/Type-/g, '타입 ').replace(/(\d)\s*~\s*(\d)/g, '$1에서 $2')
+  .replace(/(\d)[-·](?=\d)/g, '$1, ').replace(/([가-힣A-Za-z0-9])-(?=[가-힣A-Za-z0-9])/g, '$1 ')
+  .replace(/·/g, ', ').replace(/([가-힣A-Za-z])\s*\/\s*(?=[가-힣A-Za-z])/g, '$1, ').replace(/›/g, ', ')
+  .replace(/\s*\(([^)]*점)\)(를|가|와|는)/g, (m, d, p) => ', ' + d + { '를': '을', '가': '이', '와': '과', '는': '은' }[p]).replace(/\s*\(([^)]*점)\)([이을은과])/g, ', $1$2')
+  .replace(/\s*\(([^)]*)\) 등/g, ', $1 등')
+  .replace(/\s*\(([^)]*)\)([가-힣]+)/g, '$2, $1, ').replace(/\s*\(([^)]*)\)/g, ', $1, ')
+  .replace(/, *(?=[.,!?]|$)/g, '').replace(/ +/g, ' ').trim();
+/* 줄바꿈 = 제목이나 순서 뒤(0.8초), 문장 끝 = 0.5초 쉼 */
+const talkList = t => t.split('\n').flatMap(l => { const a = spoken(l).split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean); return a.map((s, i) => [s, i === a.length - 1 ? 800 : 500]); });
+let talkT, talkU;
+const talk = t => {
+  stopTalk(); const no = ++talkNo, list = talkList(t);
+  const go = k => {
+    if (no !== talkNo || k >= list.length) return;
+    const v = bestVoice(), u = talkU = new SpeechSynthesisUtterance(list[k][0]); let over = false;
+    u.lang = 'ko-KR'; if (v) u.voice = v; u.rate = v && voiceScore(v) >= 4 ? 1 : .95;
+    const next = (n, wait) => { if (over || no !== talkNo) return; over = true; clearTimeout(talkT); talkT = setTimeout(() => go(n), wait); };
+    u.onend = () => next(k + 1, list[k][1]);
+    u.onerror = e => { if (/cancel|interrupt|not-allowed/.test(e.error)) return; if (v && !badVoice.has(v.voiceURI)) { badVoice.add(v.voiceURI); next(k, 80); } else next(k + 1, 80); };
+    speechSynthesis.speak(u); clearTimeout(talkT);
+    talkT = setTimeout(() => next(k + 1, 0), 6000 + list[k][0].length * 400); /* 끝났다는 신호가 오지 않는 브라우저 대비 */
+  };
+  setTimeout(() => go(0), 60);
+};
 function picker(box, items, onPick, name) {
   let now = 0;
   box.innerHTML = '<ul class="pick" aria-label="' + name + '">' + items.map((p, i) => '<li><button type="button"><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(p[0]) + '</span></button></li>').join('') + '</ul><div class="det"><div class="dt" aria-live="polite"></div><div class="act">' + (canTalk ? '<button type="button" class="btn l" data-t>음성으로 듣기</button>' : '') + '<button type="button" class="btn" data-n></button></div></div>';
@@ -504,7 +548,7 @@ function picker(box, items, onPick, name) {
   const show = i => { now = i; stopTalk(); bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); box.querySelector('.dt').innerHTML = '<h3>' + esc(items[i][0]) + '</h3><p>' + hiQ(items[i][1]) + '</p>'; nx.textContent = i + 1 < items.length ? '다음 항목' : '처음 항목'; if (onPick) onPick(i); };
   bs.forEach((b, i) => b.onclick = () => show(i));
   nx.onclick = () => show((now + 1) % items.length);
-  const t = box.querySelector('[data-t]'); if (t) t.onclick = () => talk(items[now][0] + '. ' + items[now][1]);
+  const t = box.querySelector('[data-t]'); if (t) t.onclick = () => talk(items[now][0] + '\n' + items[now][1]);
   show(0);
 }
 const small = matchMedia('(max-width:900px)');
@@ -513,11 +557,12 @@ function pager(box, list, row, per) {
   const draw = f => {
     box.innerHTML = '<ul class="kc" tabindex="-1">' + list.slice(pg * per, pg * per + per).map(row).join('') + '</ul>' + (n > 1 ? '<div class="pgr"><button type="button" class="btn l" data-p' + (pg ? '' : ' disabled') + '>이전</button><span class="pn2"><span class="sr">' + n + '쪽 중 ' + (pg + 1) + '쪽</span><span aria-hidden="true"><b>' + (pg + 1) + '</b> / ' + n + '</span><i aria-hidden="true"><u style="width:' + (pg + 1) / n * 100 + '%"></u></i></span><button type="button" class="btn l" data-x' + (pg + 1 < n ? '' : ' disabled') + '>다음</button></div>' : '');
     if (n > 1) { box.querySelector('[data-p]').onclick = () => { pg--; draw(1); }; box.querySelector('[data-x]').onclick = () => { pg++; draw(1); }; }
+    fitCaps(box);
     if (f) { box.querySelector('.kc').focus({ preventScroll: true }); say(n + '쪽 중 ' + (pg + 1) + '쪽'); }
   };
   draw();
 }
-const keyRow = k => '<li>' + chordHtml(k[0]) + '<span>' + esc(k[1]) + '</span></li>';
+const keyRow = k => '<li>' + chordHtml(k[0]) + '<span><span class="kd">' + esc(k[1]) + '</span>' + '</span></li>';
 
 /* ---------- 단계별 학습 ---------- */
 const STEPS = ['설명', '따라 하기', '단축키', '키 눌러 보기', '퀴즈'];
@@ -680,7 +725,7 @@ function records() {
   else if (ri === 1) {
     if (!rec.wrong.length) { box.innerHTML = '<p class="sum">틀린 키가 없습니다. 키를 연습하다 틀리면 여기에 모입니다.</p>'; return; }
     box.innerHTML = '<div class="act left"><button type="button" class="btn" id="rw">틀린 키 다시 연습하기</button></div><div id="rl"></div>';
-    pager($('rl'), rec.wrong.slice().reverse(), w => '<li>' + chordHtml(w.c) + '<span>' + esc(w.q) + '</span></li>', small.matches ? 5 : 8);
+    pager($('rl'), rec.wrong.slice().reverse(), w => '<li>' + chordHtml(w.c) + '<span><span class="kd">' + esc(w.q) + '</span>' + '</span></li>', small.matches ? 5 : 8);
     $('rw').onclick = () => { const p = drill(box, shuffle(rec.wrong), (r, n) => result(box, n + '문제 가운데 ' + r + '문제를 한 번에 맞혔습니다', '한 번에 맞힌 키는 목록에서 빠집니다.', [['기록으로 돌아가기', () => { records(); $('rtabs').children[1].focus(); }]])); p.focus(); };
   } else {
     box.innerHTML = '<p class="sum">학습 기록과 틀린 키를 모두 지웁니다. 지운 기록은 되돌릴 수 없습니다.</p><div class="act left"><button type="button" class="btn" id="rr">기록 모두 지우기</button></div>'; let sure = false;
@@ -694,7 +739,7 @@ function find() {
   const t = $('fq').value.toLowerCase().replace(/\s/g, ''), s = $('fs').value;
   const ks = LESSONS.flatMap((l, i) => s !== '' && +s !== i ? [] : l.keys.filter(k => !t || (label(k[0]) + full(k[0]) + k[1] + l.t).toLowerCase().replace(/\s/g, '').includes(t)).map(k => [k[0], k[1], l.t]));
   $('fcount').textContent = ks.length ? '단축키 ' + ks.length + '개' : '찾는 단축키가 없습니다. 다른 말로 찾아보세요.';
-  pager($('flist'), ks, k => '<li>' + chordHtml(k[0]) + '<span>' + esc(k[1]) + (s === '' ? '<span class="su">' + k[2] + '</span>' : '') + '</span></li>', small.matches ? 4 : 8);
+  pager($('flist'), ks, k => '<li>' + chordHtml(k[0]) + '<span><span class="kd">' + esc(k[1]) + '</span>' + (s === '' ? '<span class="su">' + k[2] + '</span>' : '') + '</span></li>', small.matches ? 4 : 8);
 }
 $('fs').onchange = find;
 $('fq').oninput = find;
