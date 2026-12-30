@@ -513,9 +513,12 @@ let talkNo = 0;
 const canTalk = !!window.speechSynthesis;
 const stopTalk = () => { talkNo++; clearTimeout(talkT); if (canTalk) speechSynthesis.cancel(); };
 /* 음성: 기기에 있는 한국어 목소리 가운데 가장 자연스러운 것을 고르고, 기호는 말로 바꿔 문장마다 끊어 읽습니다. */
-const badVoice = new Set;
-const voiceScore = v => { const n = v.name; return badVoice.has(v.voiceURI) ? -1 : /natural|neural|online/i.test(n) ? 6 : /premium|enhanced|siri|고품질|향상/i.test(n) ? 5 : /google/i.test(n) ? 4 : /heami|espeak/i.test(n) ? 1 : 2; };
+const badVoice = new Set, MAN = /injoon|in-joon|hyunsu|gookmin|bongjin|minsu|jinho|인준|현수|국민|봉진|민수|진호|남성|남자|\bmale/i;
+const voiceScore = v => { const n = v.name; return badVoice.has(v.voiceURI) ? -2 : MAN.test(n) ? -1 : /sun-?hi|선히/i.test(n) ? 7 : /natural|neural|online/i.test(n) ? 6 : /premium|enhanced|siri|고품질|향상/i.test(n) ? 5 : /google/i.test(n) ? 4 : /heami|espeak/i.test(n) ? 1 : 2; };
 const bestVoice = () => speechSynthesis.getVoices().filter(v => /^ko/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+/* 한 번 고른 여자 목소리를 끝까지 씁니다. 목록이 늦게 채워지는 브라우저는 처음 한 번만 잠깐 기다립니다. */
+let myVoice = null;
+const lockVoice = done => { if (myVoice) return done(); const t0 = Date.now(); (function look() { const v = bestVoice(); if (v && voiceScore(v) >= 4 || Date.now() - t0 > 1200) { myVoice = v || null; done(); } else setTimeout(look, 100); })(); };
 if (canTalk) speechSynthesis.getVoices();
 const FN = { 1: '일', 2: '이', 3: '삼', 4: '사' };
 const spoken = t => plain(t)
@@ -533,17 +536,19 @@ const talkList = t => t.split('\n').flatMap(l => { const a = spoken(l).split(/(?
 let talkT, talkU;
 const talk = t => {
   stopTalk(); const no = ++talkNo, list = talkList(t);
+  let fails = 0;
   const go = k => {
     if (no !== talkNo || k >= list.length) return;
-    const v = bestVoice(), u = talkU = new SpeechSynthesisUtterance(list[k][0]); let over = false;
-    u.lang = 'ko-KR'; if (v) u.voice = v; u.rate = v && voiceScore(v) >= 4 ? 1 : .95;
+    const v = myVoice, u = talkU = new SpeechSynthesisUtterance(list[k][0]); let over = false;
+    u.lang = 'ko-KR'; if (v) u.voice = v; u.rate = v && voiceScore(v) >= 4 ? 1.15 : 1.1;
     const next = (n, wait) => { if (over || no !== talkNo) return; over = true; clearTimeout(talkT); talkT = setTimeout(() => go(n), wait); };
     u.onend = () => next(k + 1, list[k][1]);
-    u.onerror = e => { if (/cancel|interrupt|not-allowed/.test(e.error)) return; if (v && !badVoice.has(v.voiceURI)) { badVoice.add(v.voiceURI); next(k, 80); } else next(k + 1, 80); };
+    u.onerror = e => { if (/cancel|interrupt|not-allowed/.test(e.error)) return; if (++fails < 3) { next(k, 250); return; } /* 같은 목소리로 다시 시도 */
+      fails = 0; if (v) badVoice.add(v.voiceURI); const w = bestVoice(); if (w && voiceScore(w) > 0) { myVoice = w; next(k, 80); } else next(k + 1, 80); };
     speechSynthesis.speak(u); clearTimeout(talkT);
     talkT = setTimeout(() => next(k + 1, 0), 6000 + list[k][0].length * 400); /* 끝났다는 신호가 오지 않는 브라우저 대비 */
   };
-  setTimeout(() => go(0), 60);
+  setTimeout(() => lockVoice(() => go(0)), 60);
 };
 function picker(box, items, onPick, name) {
   let now = 0;
