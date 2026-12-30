@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* 색은 여기서만 바꾸면 됩니다 */
-:root{color-scheme:light;color-scheme:only light;--b:#12355b;--t:#00766c;--nt:#006f66;--hero:#e4eef6;--sub:#40505f;--on:#fff;--k:#0f2238;--bg:#fff;--ink:#10202f;--g:#404f5e;--l:#d5dde5;--ln:#6f8496;--pale:#f0f5f8;--num:#d5eeea;--cap:#fff;--link:#12355b;--shot:#f3f7f9;--bad:#b3141b;--good:#0a6a35;--okbg:#daf3e2;--nobg:#fde0e0}
-:root[data-theme=contrast]{color-scheme:dark;color-scheme:only dark;--b:#000;--t:#000;--nt:#ffe14d;--hero:#000;--sub:#fff;--on:#fff;--k:#000;--bg:#000;--ink:#fff;--g:#fff;--l:#fff;--ln:#fff;--pale:#000;--num:#000;--cap:#000;--link:#ffe14d;--shot:#fff;--bad:#ffb3b3;--good:#8dffb4;--okbg:#00391a;--nobg:#4a0000}
+:root{color-scheme:light;color-scheme:only light;--b:#12355b;--t:#00766c;--nt:#00625a;--hero:#b5c5d1;--sub:#263848;--on:#fff;--k:#0f2238;--bg:#edf0f3;--ink:#10202f;--g:#404f5e;--l:#c3ccd5;--ln:#677b8c;--pale:#f9fafb;--band:#d0dae2;--num:#c5e6e0;--cap:#f9fafb;--link:#12355b;--shot:#f9fafb;--bad:#b3141b;--good:#0a6a35;--okbg:#daf3e2;--nobg:#fde0e0}
+:root[data-theme=contrast]{--band:#000;color-scheme:dark;color-scheme:only dark;--b:#000;--t:#000;--nt:#ffe14d;--hero:#000;--sub:#fff;--on:#fff;--k:#000;--bg:#000;--ink:#fff;--g:#fff;--l:#fff;--ln:#fff;--pale:#000;--num:#000;--cap:#000;--link:#ffe14d;--shot:#fff;--bad:#ffb3b3;--good:#8dffb4;--okbg:#00391a;--nobg:#4a0000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:450 18.5px/1.7 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
@@ -63,7 +63,7 @@ button.key:hover{background:#41444d}.key[aria-pressed=true]{background:#fff;colo
 .key.up{border-radius:1.8cqw 1.8cqw .5cqw .5cqw}.key.dn{border-radius:.5cqw .5cqw 1.8cqw 1.8cqw}
 @container(max-width:440px){.key small{display:none}.key.up{border-radius:14px 14px 4px 4px}.key.dn{border-radius:4px 4px 14px 14px}}
 /* 안쪽 화면: 제목 한 줄, 고르는 줄, 내용 */
-.tt{background:var(--pale)}.tt .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:74px;padding:10px 0}.tt h2{font-size:31px;line-height:1.3;margin-right:14px}.tt .tabs{margin:0}.tt .ov{background:var(--t);color:#fff}.tt .btn{margin-left:auto;min-height:46px;padding:2px 18px}
+.tt{background:var(--band)}.tt .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:74px;padding:10px 0}.tt h2{font-size:31px;line-height:1.3;margin-right:14px}.tt .tabs{margin:0}.tt .ov{background:var(--t);color:#fff}.tt .btn{margin-left:auto;min-height:46px;padding:2px 18px}
 .body{padding:22px 0 26px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button{min-height:50px;padding:4px 18px;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);font-weight:650}.tabs button:hover{border-color:var(--link)}.tabs [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
 /* 고르기 */
