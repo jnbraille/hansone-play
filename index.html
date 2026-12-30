@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한소네 PLAY | 전남점자도서관 시각장애인학습지원센터</title>
-<meta name="claude:search" content="한소네 6 점자정보단말기 사용법을 배우는 학습 사이트. 첫 화면에서 12단계를 고르고, 항목을 고르면 같은 자리에서 설명이 바뀝니다. 기기 설명, 직접 눌러 보는 가상 한소네, 단축키 찾기, 메뉴 따라가기, 퀴즈, 학습 기록이 있습니다. 위쪽은 남색 바탕의 큰 기기 그림, 아래쪽은 흰 바탕의 단계 목록입니다.">
+<meta name="claude:search" content="한소네 6 점자정보단말기 사용법을 배우는 학습 사이트. 첫 화면에서 12단계를 고르고, 항목을 고르면 같은 자리에서 설명이 바뀝니다. 기기 설명, 직접 눌러 보는 가상 한소네, 단축키 찾기, 메뉴 따라가기, 퀴즈, 학습 기록이 있습니다. 위쪽은 연한 하늘색 바탕의 큰 기기 그림, 아래쪽은 흰 바탕의 단계 목록입니다.">
 <meta name="description" content="한소네 6의 기기 설명부터 메뉴별 사용법까지 12단계로 배우고 단축키를 직접 눌러 보는 학습 사이트입니다.">
-<script data-theme-early>try{document.documentElement.dataset.theme=localStorage.getItem("hansone-contrast")==="true"?"contrast":matchMedia("(prefers-color-scheme:dark)").matches?"dark":"standard"}catch(e){}</script>
+<meta name="color-scheme" content="only light">
+<script data-theme-early>try{document.documentElement.dataset.theme=localStorage.getItem("hansone-contrast")==="true"?"contrast":"standard"}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 /* 색은 여기서만 바꾸면 됩니다 */
-:root{color-scheme:light;color-scheme:only light;--b:#12355b;--t:#00766c;--nt:#006f66;--hero:#12355b;--sub:#d3e0ec;--on:#fff;--k:#0f2238;--bg:#fff;--ink:#10202f;--g:#404f5e;--l:#d5dde5;--ln:#6f8496;--pale:#f0f5f8;--num:#d5eeea;--cap:#fff;--link:#12355b;--shot:#f3f7f9;--bad:#b3141b;--good:#0a6a35;--okbg:#daf3e2;--nobg:#fde0e0}
-/* 브라우저나 컴퓨터가 다크모드일 때 */
-:root[data-theme=dark]{color-scheme:dark;color-scheme:only dark;--b:#2a6a9e;--t:#0f8378;--nt:#a9f0e5;--hero:#163a60;--sub:#d6e4f1;--k:#0a1522;--bg:#0f1c2b;--ink:#f3f7fb;--g:#c5d2de;--l:#36495d;--ln:#8ea5ba;--pale:#182a3e;--num:#0e4a47;--cap:#20364d;--link:#9ed2ff;--shot:#e9eff3;--bad:#ffb0b0;--good:#93f0b5;--okbg:#0d3f28;--nobg:#521d24}
+:root{color-scheme:light;color-scheme:only light;--b:#12355b;--t:#00766c;--nt:#006f66;--hero:#e4eef6;--sub:#40505f;--on:#fff;--k:#0f2238;--bg:#fff;--ink:#10202f;--g:#404f5e;--l:#d5dde5;--ln:#6f8496;--pale:#f0f5f8;--num:#d5eeea;--cap:#fff;--link:#12355b;--shot:#f3f7f9;--bad:#b3141b;--good:#0a6a35;--okbg:#daf3e2;--nobg:#fde0e0}
 :root[data-theme=contrast]{color-scheme:dark;color-scheme:only dark;--b:#000;--t:#000;--nt:#ffe14d;--hero:#000;--sub:#fff;--on:#fff;--k:#000;--bg:#000;--ink:#fff;--g:#fff;--l:#fff;--ln:#fff;--pale:#000;--num:#000;--cap:#000;--link:#ffe14d;--shot:#fff;--bad:#ffb3b3;--good:#8dffb4;--okbg:#00391a;--nobg:#4a0000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -139,13 +138,14 @@ footer{background:var(--k);color:#fff;font-size:15.8px;border-top:1px solid var(
 @media(max-width:900px){.tt .w{padding:16px 0;gap:12px 10px}.body{padding:26px 0 48px}.tabs{gap:8px}.two,.face,.face.wide,.face .two,.face.wide .two{gap:22px}.pick,.face .pick,.face.wide .pick{gap:8px}.det,.face .det{padding:24px 22px}.dt h3,.face .dt h3{margin-bottom:8px}.dt p,.face .dt p{line-height:1.75}.act{margin-top:18px}.kc li{min-height:66px;padding:9px 0}.how{padding:14px 18px}.how li{padding:12px 0}.pgr{margin-top:24px}.play .q{margin-bottom:6px}.play .act.sel{margin-top:16px}.opts{gap:12px}.pn{padding:26px 24px}.pn h3{margin-bottom:12px}}
 .hero2{background:var(--hero)}.hero2 .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:72px;align-items:center;padding:56px 0 52px}
 .ht h2{font-size:clamp(38px,4.6vw,62px);line-height:1.2;letter-spacing:-.035em}.ht p{font-size:22px;line-height:1.6;margin:18px 0 34px;max-width:21em}.ht .btn{min-height:64px;padding:6px 34px;font-size:22px}
-#hero{width:100%}.hd2>p{text-align:center;margin-top:26px;font-size:18px;color:var(--sub)}.ht{color:#fff}.ht .btn{background:#fff;border-color:#fff;color:#12355b}.ht .btn:hover{background:#d5eeea;border-color:#d5eeea;color:#12355b}.hero2 .dev{box-shadow:inset 0 .15cqw 0 #777b85,inset 0 0 0 .14cqw #5b5f69,0 .8cqw 0 #9fb2c4,0 3cqw 5cqw -1cqw rgb(0 8 20/.6)}
+#hero{width:100%}.hd2>p{text-align:center;margin-top:26px;font-size:18px;color:var(--sub)}.ht h2{color:var(--link)}.hero2 .dev{box-shadow:inset 0 .15cqw 0 #777b85,inset 0 0 0 .14cqw #5b5f69,0 .8cqw 0 #a9b8c6,0 3cqw 5cqw -1.5cqw rgb(18 53 91/.4)}
 .lst{padding:64px 0 92px}.lst h2{font-size:38px;margin-bottom:26px}.lst ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}.lst li{border-top:1px solid var(--l)}
 .lst a{display:flex;align-items:center;gap:16px;padding:22px 6px;text-decoration:none;height:100%}.lst a:hover strong{text-decoration:underline;text-underline-offset:5px}.lst a:hover .ov{background:var(--t);color:#fff}.lst strong{display:block;font-size:23px;line-height:1.35}.lst .ov{width:48px;height:62px;border-radius:24px;font-size:23px}.lst em{font-style:normal;font-weight:700;color:var(--link);font-size:16px}
-[data-theme=contrast] .hero2{border-block:1px solid #fff}[data-theme=contrast] .hero2 .dev{box-shadow:0 0 0 2px #fff}[data-theme=contrast] .ht .btn{color:#000}[data-theme=contrast] .btn:hover,[data-theme=contrast] .lst a:hover .ov{background:#ffe14d;border-color:#ffe14d;color:#000}[data-theme=contrast] .nums b{background:#000}[data-theme=contrast] .nums b.hl{background:#ff9d00;color:#000}[data-theme=dark] .top,[data-theme=dark] .cnt img{border-radius:4px}[data-theme=contrast] .ctl button{border-color:#fff}[data-theme=contrast] .btn.l{color:#ffe14d;border-color:#ffe14d}
+[data-theme=contrast] .hero2{border-block:1px solid #fff}[data-theme=contrast] .hero2 .dev{box-shadow:0 0 0 2px #fff}[data-theme=contrast] .ht h2{color:#fff}[data-theme=contrast] .ht .btn{background:#fff;border-color:#fff;color:#000}[data-theme=contrast] .ht .btn:hover{background:#ffe14d;border-color:#ffe14d}[data-theme=contrast] .btn:hover,[data-theme=contrast] .lst a:hover .ov{background:#ffe14d;border-color:#ffe14d;color:#000}[data-theme=contrast] .nums b{background:#000}[data-theme=contrast] .nums b.hl{background:#ff9d00;color:#000}[data-theme=contrast] .ctl button{border-color:#fff}[data-theme=contrast] .btn.l{color:#ffe14d;border-color:#ffe14d}
 @media(max-width:1180px){.hero2 .w{gap:40px}.lst ol{grid-template-columns:repeat(3,minmax(0,1fr))}.lst strong{font-size:20px}}
 @media(max-width:900px){.hero2 .w{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0 30px}.ht p{font-size:18px;margin:8px 0 18px}.ht .btn{min-height:54px;font-size:19px;padding:4px 24px}.hd2>p{font-size:16px;margin-top:18px}.lst{padding:32px 0 44px}.lst h2{font-size:27px;margin-bottom:12px}.lst ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.lst a{padding:11px 0;gap:10px}.lst strong{font-size:18px}.lst .su{display:none}.lst .ov{width:38px;height:48px;font-size:19px}}
 ::placeholder{color:var(--g);opacity:1}
+@media(min-width:901px){.nav{justify-content:space-between;flex-wrap:nowrap;gap:0 20px;font-size:21px}}@media(min-width:901px) and (max-width:1180px){.nav{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.cell i,.dots i{forced-color-adjust:none;background:Canvas;border:1px solid GrayText}.cell i.on,.dots i.on,.prog .on{forced-color-adjust:none;background:CanvasText}.key,.btn,.cap,.ov{border:1px solid CanvasText}.key[aria-pressed=true],.opt.y,.opt.n,.tabs [aria-pressed=true],.steps [aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 </style>
@@ -650,12 +650,9 @@ $('fs').onchange = find;
 $('fq').oninput = find;
 
 /* ---------- 고대비, 음성 정지 ---------- */
-/* 고대비가 꺼져 있으면 브라우저 설정을 따릅니다. 웨일 등에서 밝은 화면을 강제로 어둡게 바꾸는 경우도 찾아내어 준비된 어두운 색을 씁니다. */
-const forced = () => { const d = document.createElement('div'); d.style.cssText = 'display:none;background-color:canvas;color-scheme:light'; document.body.append(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c !== 'rgb(255, 255, 255)'; };
-const darkMq = matchMedia('(prefers-color-scheme:dark)');
 let hc = false; try { hc = localStorage.getItem('hansone-contrast') === 'true'; } catch (e) {}
-const theme = () => { document.documentElement.dataset.theme = hc ? 'contrast' : darkMq.matches || forced() ? 'dark' : 'standard'; $('theme').setAttribute('aria-pressed', hc); };
-theme(); darkMq.addEventListener('change', theme);
+const theme = () => { document.documentElement.dataset.theme = hc ? 'contrast' : 'standard'; $('theme').setAttribute('aria-pressed', hc); };
+theme();
 $('theme').onclick = () => { hc = !hc; theme(); say(hc ? '고대비 화면을 켰습니다.' : '고대비 화면을 껐습니다.'); try { localStorage.setItem('hansone-contrast', hc); } catch (e) {} };
 $('hush').onclick = () => { stopTalk(); say('음성을 멈췄습니다.'); };
 
