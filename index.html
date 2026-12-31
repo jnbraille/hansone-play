@@ -386,6 +386,44 @@ button.key:active,.key[aria-pressed=true]{translate:0 .42cqw;box-shadow:inset 0 
 #v-device .face.wide .shot{padding:14px 26px 10px}
 #v-device .face.wide .shot .nums{height:40px;margin-top:4px}#v-device .face.wide .shot .nums b{width:28px;height:28px;margin-left:-14px;font-size:16px;line-height:1}#v-device .face.wide .shot .nums b::before{bottom:28px;height:10px;width:2px}
 }
+/* PC 학습 화면: 스크롤 없이 한 화면에 */
+@media(min-width:901px){
+:is(#v-lesson,#v-practice,#v-menu,#v-device) .tt .w{min-height:92px;padding:16px 0}
+:is(#v-lesson,#v-practice,#v-menu,#v-device) .body{padding:26px 0 32px!important}
+.subt{margin-bottom:16px}.subt button{min-height:48px}
+.how{padding:14px 36px;border-radius:24px}.how li{padding:8px 0;font-size:22px}
+.how+.act{margin-top:16px}.how.st{padding:12px 32px}.how.st li{padding:7px 0;font-size:20px}
+.play{grid-template-columns:min(61%,max(500px,calc((100dvh - 415px)*1.68))) minmax(0,1fr)}
+.q{font-size:29px;margin-top:4px}.opts{gap:8px;margin-top:14px}.opt{min-height:56px;padding:8px 26px;font-size:21px;border-radius:18px}
+.opts~.msg{min-height:0;padding:10px 0 0;line-height:1.5}.opts~.msg.y,.opts~.msg.n{padding:10px 18px;margin-top:12px}.opts~.act{margin-top:12px}
+.kc{gap:10px 18px}.kc li{min-height:67px;border-radius:16px}.kc li>:first-child,.kc li>:last-child{padding-top:8px!important;padding-bottom:8px!important}
+.pgr{margin-top:14px}.tsk{margin-bottom:18px}
+.two.ex .pick button,.two.ex.many:not(.face .two) .pick button{min-height:50px}.two.ex .pick span.n{height:36px}.two.ex .pick,.two.ex.many:not(.face .two) .pick{gap:8px 10px}.two.ex .det{padding:18px 32px 20px}
+}
+@media(min-width:901px) and (max-height:800px){
+:is(#v-lesson,#v-practice,#v-menu,#v-device) .tt .w{min-height:72px;padding:6px 0}
+:is(#v-lesson,#v-practice,#v-menu,#v-device) .body{padding:16px 0 20px!important}
+.subt{margin-bottom:12px}.subt button{min-height:42px}
+.how{padding:8px 32px}.how li{padding:5px 0;font-size:20.5px;line-height:1.4}.how li::before{height:42px}.how+.act{margin-top:12px}.how+.act .btn{min-height:50px}
+.play{grid-template-columns:min(61%,max(500px,calc((100dvh - 330px)*1.62))) minmax(0,1fr)}
+.q{font-size:26px}.opts{gap:7px;margin-top:10px}.opt{min-height:46px;padding:3px 22px;font-size:19.5px}
+.kc{gap:7px 14px}.kc li{min-height:58px}.kc li>:first-child,.kc li>:last-child{padding-top:5px!important;padding-bottom:5px!important}.kc .cap{min-height:44px}.pgr{margin-top:10px}.pgr .btn{min-height:46px}
+.tsk{margin-bottom:12px}.tsk button{min-height:48px}.tsk .n{height:36px}
+.two.ex .pick button,.two.ex.many:not(.face .two) .pick button{min-height:44px;font-size:18px}.two.ex .pick span.n{height:34px}.two.ex{gap:10px!important}.two.ex .det{padding:12px 28px 14px}.two.ex .dt{min-height:116px}.two.ex .dt h3{font-size:26px;margin-bottom:4px}.two.ex .dt p{font-size:21px;line-height:1.6}.two.ex .btn{min-height:48px}
+}
+@media(min-width:901px){
+:is(#v-shortcuts,#v-records,#v-center) .tt .w{min-height:92px;padding:16px 0}:is(#v-shortcuts,#v-records,#v-center) .body{padding:26px 0 32px}
+#v-menu .body:has(.tour){padding:16px 0 20px!important}
+.tour{gap:12px 28px}.tr ol{grid-auto-rows:44px;gap:6px;min-height:144px}.tr li span.n{height:32px}.kh{margin-top:10px}.th{margin-bottom:6px;min-height:38px}
+.find{padding:11px 24px 15px;margin-bottom:13px}.find label{margin-bottom:5px}.find input,.find select{min-height:52px}
+.recs{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;margin:14px 0 0}.recs a{padding:10px 12px;gap:11px;border-radius:16px;min-height:76px;height:100%;box-sizing:border-box}.recs strong{font-size:19px;letter-spacing:-.03em}.recs .su{font-size:15px;line-height:1.35}.recs li{height:100%}.recs .ov{flex:none;width:34px;height:44px;font-size:17px}
+}
+@media(min-width:901px) and (max-width:1180px){.tour{grid-template-columns:350px minmax(0,1fr)}.tr ol{grid-template-columns:repeat(6,minmax(0,1fr))}.tr li button{font-size:15px;padding:3px 5px;gap:5px;letter-spacing:-.05em}.recs{grid-template-columns:repeat(4,minmax(0,1fr))}.recs strong{font-size:17px}}
+@media(min-width:901px) and (max-height:800px){
+:is(#v-shortcuts,#v-records,#v-center) .tt .w{min-height:72px;padding:6px 0}:is(#v-shortcuts,#v-records,#v-center) .body{padding:16px 0 20px}
+#v-menu .body:has(.tour){padding:14px 0 16px!important}
+.tour{gap:8px 24px}.kh{margin-top:7px}.kh span{padding:3px 4px}.th{min-height:32px;margin-bottom:4px}.th h3{font-size:21px}.th .btn{min-height:32px}.tr ol{grid-auto-rows:41px;gap:5px;min-height:133px}.tr li span.n{height:29px;width:26px}.tr li em{margin-top:0;font-size:13.5px}.det.ti{padding:16px 26px}.find{padding:7px 20px 10px;margin-bottom:9px}.find label{margin-bottom:4px;font-size:17px}.find input,.find select{min-height:46px}.recs a{min-height:66px;padding:7px 12px}.recs{gap:8px 10px}.sum{font-size:20px}.sum b{font-size:25px}.pn h3{font-size:30px;margin-bottom:12px}.pn p{margin-bottom:10px;font-size:21px;line-height:1.65}.pn{padding-top:20px;padding-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -1083,6 +1121,7 @@ $('cimg').src = $('cimg').dataset.src;
 const STEPS = ['설명', '따라 하기', '단축키', '키 눌러 보기', '퀴즈'];
 const sub = [1, 0];
 function lesson(li, step, focus) {
+  ['dsub', 'msub', 'lbody'].forEach(id => { if ($(id) !== HOST(li)) $(id).innerHTML = ''; }); /* 다른 화면에 남은 퀴즈가 섞이지 않게 비움 */
   stopTalk(); const l = LESSONS[li], body = HOST(li);
   if (li >= FIRST) {
     $('lnum').innerHTML = '<span class="ov" aria-hidden="true">' + (li - 1) + '</span>'; $('lt').textContent = l.t;
