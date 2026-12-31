@@ -335,16 +335,57 @@ button.key:active,.key[aria-pressed=true]{translate:0 .42cqw;box-shadow:inset 0 
 [hidden]{display:none!important}
 .subt{display:flex;flex-wrap:nowrap;gap:10px;margin:0 0 26px}.subt button{flex:1 1 0;min-width:0;min-height:52px;padding:4px 10px;font-size:19px;border-radius:14px;background:var(--pale)}
 [data-theme=contrast] .subt button{background:#000}[data-theme=contrast] .subt [aria-pressed=true]{background:#ffe14d;color:#000}
-@media(min-width:901px){.lst ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px}.lst a{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 4px 24px}.lst strong{font-size:21px;letter-spacing:-.03em}.lst .ov{width:42px;height:54px;font-size:21px}}
-@media(min-width:901px) and (max-width:1180px){.lst ol{gap:0 14px}.lst strong{font-size:18px}.lst .su{font-size:15px}}
 @media(min-width:901px) and (max-width:989px){.kc li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.kc li>:last-child{padding:9px 14px 11px}}
 @media(max-width:900px){.subt{gap:6px;margin-bottom:18px}.subt button{flex:1 1 auto;white-space:nowrap;min-height:46px;padding:2px 4px;font-size:15.5px;letter-spacing:-.03em}}
+/* 기기 설명: 한 화면에 들어오게. 설명 칸은 글 두 줄에 맞추고 측면 그림은 화면 높이에 맞춰 줄임 */
+#fdesc{text-wrap:pretty}
+@media(min-width:901px){
+#v-device .tt .w{min-height:96px;padding:16px 0}#v-device .body{padding:30px 0 44px}
+#v-device .pt{margin-bottom:16px;min-height:62px}#v-device .face.wide .pt{min-height:46px;margin-bottom:12px}
+#v-device .face .two{gap:14px}#v-device .face .pick{gap:8px 10px}#v-device .face .pick button{min-height:49px;padding:3px 14px}#v-device .face .pick span.n{width:32px;height:40px}
+#v-device .face .det{padding:22px 30px 24px}#v-device .face .dt{min-height:118px}#v-device .face .dt h3{font-size:27px;line-height:1.35;margin-bottom:6px}#v-device .face .dt p{font-size:21px;line-height:1.7}#v-device .face:not(.wide) .act{margin-top:14px}
+#v-device .face.wide{gap:20px}#v-device .face.wide #fpic{max-width:clamp(640px,calc((100dvh - 665px)*3.8),780px)}#v-device .face.wide .ends{margin-top:-30px}#v-device .face.wide .det{align-items:center}
+.two.ex .dt{min-height:128px}
+}
+@media(max-width:900px){.dt,.face .dt,.face.wide .dt{min-height:104px}}
+/* 첫 화면: 메뉴 17개가 스크롤 없이 보이게. 숫자 옆에 이름만 */
+@media(min-width:901px){
+.lst{padding:24px 0 26px}.lst h2{font-size:30px;margin-bottom:12px}
+.lst ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:0 12px}
+.lst a{align-items:center;gap:10px;min-height:62px;padding:7px 2px;box-sizing:border-box}
+.lst strong{font-size:20px;line-height:1.25;letter-spacing:-.035em;white-space:nowrap}
+.lst .ov{flex:none;width:36px;height:46px;border-radius:18px;font-size:18px}
+.lst em{display:block;font-size:14.5px;line-height:1.2}
+}
+@media(min-width:901px) and (max-width:1180px){.lst ol{gap:0 8px}.lst a{gap:7px}.lst strong{font-size:16.5px;letter-spacing:-.05em}.lst .ov{width:30px;height:40px;font-size:16px}}
+@media(min-width:901px) and (max-height:940px){
+.hero2 .w{padding:26px 0 26px}#hero{width:clamp(446px,calc((100dvh - 575px)*1.7),580px);max-width:100%}
+.ht{padding-bottom:10px}.ht h2{font-size:clamp(32px,3.4vw,45px)}.ht p{font-size:21px;margin-top:12px}.brl{margin-top:22px;gap:22px}.brl img{width:35px}
+}
 /* 머리글: 윗줄은 로고와 사이트 이름, 아랫줄은 메뉴 */
 @media(min-width:901px){.hd{gap:0 26px;padding-top:16px}.lg{grid-row:1;margin-bottom:14px}.hd h1{align-self:center;margin-bottom:14px;line-height:1.1}.logo{font-size:54px;font-weight:800}.cnt,.fund,.ctl{margin-bottom:14px}.nav{grid-column:1/-1;grid-row:2;margin:0;border-top:1px solid var(--l);font-size:22px}.nav a{padding:15px 10px 13px}}
 @media(min-width:901px) and (max-width:1180px){.hd{gap:0 20px}.logo{font-size:44px}.nav{font-size:20px}.lg{grid-row:1/3}.hd h1,.cnt,.ctl{grid-row:1;margin-bottom:0;align-self:end}.ctl{grid-column:5}.fund{grid-column:2/-1;grid-row:2;text-align:left;font-size:17px;margin:4px 0 14px}.nav{grid-row:3}}
 @media(max-width:900px){.logo{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.cell i,.dots i{forced-color-adjust:none;background:Canvas;border:1px solid GrayText}.cell i.on,.dots i.on,.prog .on{forced-color-adjust:none;background:CanvasText}.key,.btn,.cap,.ov{border:1px solid CanvasText}.key[aria-pressed=true],.opt.y,.opt.n,.tabs [aria-pressed=true],.steps [aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* 세로가 짧은 화면(노트북): 머리글과 첫 화면을 조금 낮춤 */
+@media(min-width:901px) and (max-height:800px){
+.hd{padding-top:10px}.lg img{width:88px;height:88px}.lg,.hd h1,.cnt,.fund,.ctl{margin-bottom:8px}.logo{font-size:46px}.nav a{padding:8px 10px 8px}
+.hero2 .w{padding:16px 0 14px}.ht h2{font-size:clamp(30px,3.1vw,40px)}.ht p{font-size:19.5px;margin-top:8px}.brl{margin-top:16px}.brl img{width:30px}
+.lst{padding:14px 0 14px}.lst h2{font-size:26px;margin-bottom:8px}.lst a{min-height:54px;padding:4px 2px}.lst .ov{height:42px}
+}
+@media(min-width:901px) and (max-width:1000px) and (max-height:940px){.hero2 .w{grid-template-columns:minmax(0,1fr) 448px;gap:20px}}
+@media(min-width:901px) and (max-height:800px){
+#v-device .tt .w{min-height:78px;padding:8px 0}#v-device .body{padding:18px 0 24px}#v-device .face .pick button{min-height:44px}#v-device .face .pick span.n{height:36px}
+#v-device .face:not(.wide) #fpic{max-width:560px}#v-device .face .det{padding:16px 28px 18px}#v-device .face.wide{gap:14px}#v-device .face.wide #fpic{max-width:560px}#v-device .face.wide .ends{margin-top:-27px}
+}
+@media(min-width:901px) and (max-width:1000px){.lst strong{white-space:normal;font-size:16px;line-height:1.2}}
+/* 측면 실제 사진: 번호를 작게 해서 겹치지 않게 하고, 높이에 맞춰 줄임 */
+@media(min-width:901px){
+#v-device .face.wide #fpic:has(.shot){max-width:clamp(400px,calc((100dvh - 662px)*2.25),620px)}
+#v-device .face.wide .shot{padding:14px 26px 10px}
+#v-device .face.wide .shot .nums{height:40px;margin-top:4px}#v-device .face.wide .shot .nums b{width:28px;height:28px;margin-left:-14px;font-size:16px;line-height:1}#v-device .face.wide .shot .nums b::before{bottom:28px;height:10px;width:2px}
+}
 </style>
 </head>
 <body>
@@ -1272,7 +1313,7 @@ function face() {
 
 /* ---------- 홈, 기록 ---------- */
 function home() {
-  $('grid').innerHTML = LESSONS.map((l, i) => i < FIRST ? '' : '<li><a aria-label="' + (i - 1) + '번 ' + l.t + ', ' + l.s + (doneAll(i) ? ', 학습 완료' : '') + '" href="#lesson-' + pad2(i + 1) + '"' + (doneAll(i) ? ' class="done"' : '') + '><span class="ov">' + (i - 1) + '</span><span><strong>' + l.t + '</strong><span class="su">' + l.s + '</span>' + (doneAll(i) ? '<em> 학습 완료</em>' : '') + '</span></a></li>').join('');
+  $('grid').innerHTML = LESSONS.map((l, i) => i < FIRST ? '' : '<li><a aria-label="' + (i - 1) + '번 ' + l.t + ', ' + l.s + (doneAll(i) ? ', 학습 완료' : '') + '" href="#lesson-' + pad2(i + 1) + '"' + (doneAll(i) ? ' class="done"' : '') + '><span class="ov">' + (i - 1) + '</span><span><strong>' + l.t + '</strong>' + (doneAll(i) ? '<em>학습 완료</em>' : '') + '</span></a></li>').join('');
 }
 /* 첫 화면의 점자 '한소네': 밝은 화면용과 고대비용 그림 */
 document.querySelector('.brl').innerHTML = ['245','25','6','136','14','1345'].map(d => '<img class="bn" alt="" src="' + dotSvg(d, '#00857a', '#7c93a3', 1.2) + '"><img class="bc" alt="" src="' + dotSvg(d, '#ffe14d', '#fff', 1.2) + '">').join('');
